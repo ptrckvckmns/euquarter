@@ -16,7 +16,7 @@
     {
       "binding": "DB",
       "database_name": "euquarter-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "4436f593-ffb1-482a-a4c9-6c2a116276dd",
       "migrations_dir": "migrations"
     }
   ],
