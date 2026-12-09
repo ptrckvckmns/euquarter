@@ -1,0 +1,41 @@
+; euquarter.eu — DNS-records om in Cloudflare te importeren
+;
+; Bron: autoritatieve zone bij easyhost (ns1/ns2/ns3.easyhost.be), opgevraagd
+; met dig op 2026-12-09. Dit zijn de LIVE waarden, inclusief de SRV-prioriteiten
+; en -gewichten die in het easyhost-paneel niet worden getoond.
+;
+; WAT HIER NIET IN STAAT (bewust):
+;   - A-records voor de apex en www. De Worker-custom-domain maakt die zelf aan
+;     zodra je het domein aan de Worker koppelt. Ze hier importeren zou de
+;     oude webhosting-IP's terugzetten.
+;   - De webforwarding euquarter.eu -> veeckmans.be. Die is een easyhost-
+;     redirect en moet daar gewoon uitgezet worden.
+;
+; NA HET IMPORTEREN CONTROLEREN:
+;   mail, autoconfig en autodiscover moeten op "DNS only" (grijze wolk) staan.
+;   Cloudflare importeert ze meestal grijs, maar verifieer het — een proxied
+;   mailrecord breekt de mailclients van iedereen.
+
+$TTL 3600
+
+; --- Mailontvangst -----------------------------------------------------------
+euquarter.eu.               IN  MX    10  mx.mailprotect.be.
+euquarter.eu.               IN  MX    50  mx.backup.mailprotect.be.
+
+; --- Mailauthenticatie -------------------------------------------------------
+euquarter.eu.               IN  TXT   "v=spf1 mx a include:_spf.relay.mailprotect.be ~all"
+_dmarc.euquarter.eu.        IN  TXT   "v=DMARC1;p=none;"
+
+; --- Mailclients (CNAME's, DNS only) ----------------------------------------
+mail.euquarter.eu.          IN  CNAME pop3.mailprotect.be.
+autoconfig.euquarter.eu.    IN  CNAME autoconfig.mailprotect.be.
+autodiscover.euquarter.eu.  IN  CNAME autodiscover.mailprotect.be.
+
+; --- Automatische mailconfiguratie (SRV) -------------------------------------
+_autodiscover._tcp.euquarter.eu.  IN  SRV 1  1  443 autodiscover-s.mailprotect.be.
+_imaps._tcp.euquarter.eu.         IN  SRV 1  1  993 imap.mailprotect.be.
+_pop3s._tcp.euquarter.eu.         IN  SRV 10 1  995 pop.mailprotect.be.
+_submission._tcp.euquarter.eu.    IN  SRV 1  1  587 smtp-auth.mailprotect.be.
+
+; --- Oude FTP-hosting (alleen nodig als je nog FTP bij easyhost gebruikt) ----
+ftp.euquarter.eu.           IN  A     217.21.190.175
