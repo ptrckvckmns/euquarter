@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+.wrangler/
+.dev.vars
+*.tsbuildinfo
+
+# Cloudflare / wrangler local state
+.wrangler/state/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local exports (data dumps contain personal data — never commit them)
+exports/
+*.local.csv
+.env
+.env.*
+!.env.example
+
+# Coverage
+coverage/

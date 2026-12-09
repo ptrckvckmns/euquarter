@@ -1,0 +1,8 @@
+# Local development secrets for `wrangler dev` (copy to `.dev.vars`).
+# `.dev.vars` is git-ignored — never commit real tokens.
+
+# Bearer token used by the admin panel at /admin and by scripts/import.mjs
+ADMIN_TOKEN=dev-only-change-me
+
+# Public URL used when printing share links
+SITE_URL=http://localhost:8787

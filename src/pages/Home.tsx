@@ -1,0 +1,237 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { api, type EventItem, type Listing } from '@/lib/api';
+import { useMeta } from '@/lib/meta';
+import { CategoryIcon } from '@/components/CategoryIcon';
+import { ListingCard, EventRow } from '@/components/Cards';
+
+export default function Home() {
+  const { settings, categories, neighborhoods, loading, error } = useMeta();
+  const [featured, setFeatured] = useState<Listing[]>([]);
+  const [events, setEvents] = useState<EventItem[]>([]);
+  const [counts, setCounts] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      api.listings({ featured: 1, limit: 6 }).catch(() => ({ data: [] as Listing[] })),
+      api.events({ limit: 4 }).catch(() => ({ data: [] as EventItem[] })),
+      api.listings({ limit: 200 }).catch(() => ({ data: [] as Listing[] })),
+    ]).then(([f, e, all]) => {
+      if (cancelled) return;
+      setFeatured(f.data);
+      setEvents(e.data);
+      const tally: Record<string, number> = {};
+      for (const item of all.data) tally[item.category_slug] = (tally[item.category_slug] ?? 0) + 1;
+      setCounts(tally);
+    });
+    return () => { cancelled = true; };
+  }, []);
+
+  const heroKicker = settings.hero_kicker ?? 'Welcome to the EU Quarter in Brussels';
+  const heroTitle = settings.hero_title ?? 'The EU Quarter';
+  const heroSubtitle = settings.hero_subtitle ?? 'Your neighbours’ guide to living well around Luxembourg, Schuman and Jourdan.';
+
+  return (
+    <>
+      {/* ------------------------------- hero ------------------------------- */}
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_15%_0%,#fffdf8_0%,#f6f1e6_45%,#eee6d6_100%)]" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 -z-10 h-[26rem] w-[26rem] rounded-full border border-brass/20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 top-10 -z-10 h-[18rem] w-[18rem] rounded-full border border-brass/15"
+        />
+
+        <div className="wrap grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.15fr_0.85fr]">
+          <div>
+            <p className="kicker">{heroKicker}</p>
+            <h1 className="mt-4 text-[2.6rem] leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-[4.1rem]">
+              {heroTitle}
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">{heroSubtitle}</p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link to="/directory" className="btn btn-primary px-5 py-3">
+                Explore the directory
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </Link>
+              <Link to="/events" className="btn btn-ghost px-5 py-3">
+                What&rsquo;s on this week
+              </Link>
+            </div>
+
+            <dl className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6">
+              {[
+                { label: 'Places & services', value: Object.values(counts).reduce((a, b) => a + b, 0) },
+                { label: 'Categories', value: categories.length || 9 },
+                { label: 'Neighbourhoods', value: neighborhoods.length || 8 },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink-soft/70">
+                    {stat.label}
+                  </dt>
+                  <dd className="mt-1 font-display text-2xl text-ink">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="relative">
+            <div className="card overflow-hidden p-0 shadow-[0_24px_60px_-40px_rgba(20,33,61,0.5)]">
+              <img
+                src="/images/hero.svg"
+                alt="Illustration of the European Quarter around Place du Luxembourg"
+                className="h-56 w-full object-cover sm:h-64"
+              />
+              <div className="space-y-3 p-6">
+                <p className="kicker">Around the squares</p>
+                <ul className="flex flex-wrap gap-2">
+                  {neighborhoods.slice(0, 5).map((hood) => (
+                    <li key={hood.slug}>
+                      <Link
+                        to={`/directory?neighborhood=${hood.slug}`}
+                        className="inline-flex items-center rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:border-brass hover:text-ink"
+                      >
+                        {hood.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-sm leading-relaxed text-ink-soft">
+                  From Place du Luxembourg to the city centre, Saint-Josse, Ixelles and Etterbeek.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------- intro copy ---------------------------- */}
+      <section className="wrap py-16 md:py-20">
+        <div className="grid gap-10 lg:grid-cols-[0.32fr_0.68fr]">
+          <div>
+            <p className="kicker">Why this guide exists</p>
+            <h2 className="mt-3 text-3xl leading-tight text-ink sm:text-4xl">
+              Somewhere to start, when everything is new.
+            </h2>
+          </div>
+          <div className="prose-guide max-w-2xl">
+            <p>{loading ? 'Loading the latest from the neighbourhood…' : error ? 'The directory is temporarily unavailable.' : settings.intro_body}</p>
+            <p className="text-sm text-ink-soft/80">
+              Best activities, finance &amp; insurance tips, real estate, wellbeing, bars, pubs and restaurants —
+              plus everything organised in the quarter, from garage sales to ballet classes, volleyball teams and
+              rugby games.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ----------------------------- categories --------------------------- */}
+      <section className="border-y border-line bg-paper-dim/40 py-16 md:py-20">
+        <div className="wrap">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="kicker">Browse by category</p>
+              <h2 className="mt-3 text-3xl leading-tight text-ink sm:text-4xl">Nine ways into the neighbourhood</h2>
+            </div>
+            <Link to="/directory" className="btn btn-ghost">See everything</Link>
+          </div>
+
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {categories.map((category) => (
+              <li key={category.slug}>
+                <Link
+                  to={`/directory?category=${category.slug}`}
+                  className="card group flex h-full items-start gap-4 p-5"
+                >
+                  <span
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
+                    style={{ backgroundColor: `${category.color}14`, color: category.color }}
+                  >
+                    <CategoryIcon name={category.icon} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-display text-lg leading-snug text-ink">{category.name}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-ink-soft line-clamp-2">
+                      {category.description}
+                    </span>
+                    <span className="mt-2 block text-xs font-semibold uppercase tracking-[0.1em] text-brass">
+                      {counts[category.slug] ?? 0} listed
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ------------------------------ featured ---------------------------- */}
+      {featured.length > 0 && (
+        <section className="wrap py-16 md:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="kicker">Neighbours&rsquo; picks</p>
+              <h2 className="mt-3 text-3xl leading-tight text-ink sm:text-4xl">Worth knowing about</h2>
+            </div>
+          </div>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((listing) => (
+              <ListingCard key={listing.slug} listing={listing} />
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* -------------------------------- events ---------------------------- */}
+      <section className="border-t border-line bg-ink py-16 text-paper md:py-20">
+        <div className="wrap">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="kicker text-brass-soft">What&rsquo;s on</p>
+              <h2 className="mt-3 text-3xl leading-tight sm:text-4xl">Coming up in the quarter</h2>
+            </div>
+            <Link to="/events" className="btn btn-ghost border-white/25 bg-transparent text-paper hover:border-brass-soft">
+              Full calendar
+            </Link>
+          </div>
+
+          {events.length ? (
+            <ul className="mt-10 divide-y divide-white/10">
+              {events.map((event) => (
+                <EventRow key={event.slug} event={event} dark />
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-8 max-w-xl text-sm leading-relaxed text-paper/70">
+              The calendar fills up as neighbours add their clubs, classes and meet-ups. Anything organised in the
+              European Quarter belongs here — add yours in a couple of minutes.
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* --------------------------------- cta ------------------------------ */}
+      <section className="wrap py-16 md:py-20">
+        <div className="card flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <div className="max-w-xl">
+            <p className="kicker">Share a project</p>
+            <h2 className="mt-3 text-2xl leading-snug text-ink sm:text-3xl">
+              Running a club, a class, a shop or a garage sale? Tell the neighbours.
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              Suggest a place, an activity or an event. We review everything by hand before it goes live.
+            </p>
+          </div>
+          <Link to="/share" className="btn btn-primary shrink-0 px-6 py-3">Submit something</Link>
+        </div>
+      </section>
+    </>
+  );
+}
