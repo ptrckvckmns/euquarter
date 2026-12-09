@@ -1,7 +1,7 @@
 # Data model
 
 One D1 database serves the website, the app and the spreadsheet round-trips. Schema source of truth:
-`db/migrations/0001_init.sql`.
+`migrations/0001_init.sql`.
 
 ## Core tables
 

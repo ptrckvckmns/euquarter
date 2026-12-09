@@ -55,7 +55,7 @@ Because the Worker already serves the SPA, no separate Pages project is needed.
 npm run deploy
 ```
 
-Schema changes go in a new file under `db/migrations/` (`0002_….sql`); never edit an applied migration.
+Schema changes go in a new file under `migrations/` (`0002_….sql`); never edit an applied migration.
 Then `npx wrangler d1 migrations apply euquarter-db --remote`.
 
 ## 5. Images

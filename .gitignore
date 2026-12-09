@@ -31,3 +31,7 @@ exports/
 
 # Coverage
 coverage/
+
+# GitHub Actions workflows: kept on disk, but this repo token lacks the
+# "workflows" scope. Add them via the GitHub UI or a token with that scope.
+.github/workflows/

@@ -16,7 +16,7 @@ Built as one codebase that serves **both the website and the app**, backed by a 
 | `src/` | React + TypeScript frontend (home, directory, listing detail, events, about, share, admin) |
 | `worker/` | Cloudflare Worker API (Hono) — public reads, form intake, admin CRUD, CSV/XLS import-export |
 | `shared/` | Types + CSV helpers shared by the Worker, the browser and the CLI scripts |
-| `db/migrations/` | D1 schema (`0001_init.sql`) — listings, events, submissions, subscribers, taxonomy, settings |
+| `migrations/` | D1 schema (`0001_init.sql`) — listings, events, submissions, subscribers, taxonomy, settings |
 | `db/seed.sql` | Reference data (9 categories, 8 neighbourhoods, your welcome copy) + clearly-flagged sample rows |
 | `public/images/` | **The images folder.** `hero.svg`, `favicon.svg`, `icons/`, `placeholders/` — all original line art, no stock licensing risk |
 | `scripts/` | `make-placeholders.mjs` (regenerate artwork), `sync.mjs` (CLI export/import in CSV & XLSX) |
