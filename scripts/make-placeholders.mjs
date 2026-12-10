@@ -76,86 +76,10 @@ function placeholder({ color, motif }) {
 `;
 }
 
-/** Line-art skyline of Place du Luxembourg, used as the home hero. */
-const HERO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
-  <title>Place du Luxembourg, European Quarter, Brussels</title>
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f7f2e8"/>
-      <stop offset="0.62" stop-color="#efe4cf"/>
-      <stop offset="1" stop-color="#e5d8bd"/>
-    </linearGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2c4a74" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#1f4e79" stop-opacity="0.12"/>
-    </linearGradient>
-  </defs>
-
-  <rect width="800" height="500" fill="url(#sky)"/>
-  <circle cx="648" cy="104" r="46" fill="#e9c98a" fill-opacity="0.55"/>
-
-  <!-- distant institutional blocks -->
-  <g fill="#1d2421" fill-opacity="0.09">
-    <rect x="38" y="176" width="118" height="164" rx="3"/>
-    <rect x="166" y="150" width="86" height="190" rx="3"/>
-    <rect x="596" y="162" width="96" height="178" rx="3"/>
-    <rect x="700" y="190" width="66" height="150" rx="3"/>
-  </g>
-
-  <!-- Berlaymont-style cross building -->
-  <g transform="translate(268 92)">
-    <path d="M0 210V64h64V36h120v28h64v146z" fill="#1d2421" fill-opacity="0.14" stroke="#1d2421" stroke-opacity="0.32" stroke-width="1.6"/>
-    <path d="M64 64h120v146H64z" fill="url(#glass)"/>
-    <g stroke="#1d2421" stroke-opacity="0.22" stroke-width="1">
-      ${Array.from({ length: 8 }, (_, i) => `<path d="M${72 + i * 15} 64v146"/>`).join('')}
-      ${Array.from({ length: 9 }, (_, i) => `<path d="M64 ${78 + i * 15}h120"/>`).join('')}
-    </g>
-    <path d="M128 36v28" stroke="#5da53e" stroke-width="2.4"/>
-  </g>
-
-  <!-- parliament hemicycle roofline -->
-  <g transform="translate(470 210)">
-    <path d="M0 92h150" stroke="#1d2421" stroke-opacity="0.35" stroke-width="1.8"/>
-    <path d="M10 92a65 65 0 0 1 130 0" fill="none" stroke="#1d2421" stroke-opacity="0.3" stroke-width="2"/>
-    ${Array.from({ length: 7 }, (_, i) => `<path d="M${26 + i * 17} 92V${52 - i * 1.2}" stroke="#1d2421" stroke-opacity="0.18" stroke-width="1.2"/>`).join('')}
-  </g>
-
-  <!-- terrace awnings and café tables -->
-  <g stroke="#1d2421" stroke-opacity="0.3" stroke-width="1.4" fill="none">
-    <path d="M60 340h180"/>
-    ${Array.from({ length: 6 }, (_, i) => `<path d="M${72 + i * 30} 318v22"/>`).join('')}
-    <path d="M60 318h180l-10-16H70z" fill="#5da53e" fill-opacity="0.22"/>
-    <circle cx="110" cy="364" r="9"/><path d="M110 373v14"/>
-    <circle cx="176" cy="364" r="9"/><path d="M176 373v14"/>
-  </g>
-
-  <!-- square with the statue plinth -->
-  <g stroke="#1d2421" stroke-opacity="0.28" stroke-width="1.6" fill="none">
-    <path d="M0 390h800"/>
-    <rect x="392" y="330" width="20" height="60"/>
-    <rect x="382" y="322" width="40" height="10" rx="2"/>
-    <circle cx="402" cy="308" r="9"/>
-  </g>
-
-  <!-- trees -->
-  <g fill="#457c2c" fill-opacity="0.22" stroke="#457c2c" stroke-opacity="0.35" stroke-width="1.4">
-    <circle cx="700" cy="352" r="26"/><path d="M700 378v18" stroke-width="2"/>
-    <circle cx="748" cy="362" r="18"/><path d="M748 380v16" stroke-width="2"/>
-  </g>
-
-  <rect y="392" width="800" height="108" fill="#1d2421" fill-opacity="0.06"/>
-  <g stroke="#5da53e" stroke-opacity="0.5" stroke-width="1.2">
-    <path d="M0 430h800M0 462h800"/>
-  </g>
-</svg>
-`;
-
 await mkdir(join(IMAGES, 'placeholders'), { recursive: true });
-
-await writeFile(join(IMAGES, 'hero.svg'), HERO, 'utf8');
 
 for (const category of CATEGORIES) {
   await writeFile(join(IMAGES, 'placeholders', `${category.slug}.svg`), placeholder(category), 'utf8');
 }
 
-console.log(`Wrote ${CATEGORIES.length + 1} images to ${IMAGES}`);
+console.log(`Wrote ${CATEGORIES.length} images to ${IMAGES}`);

@@ -203,4 +203,32 @@
     border-radius: 999px;
     background: var(--color-green-bright);
   }
+
+  /*
+   * The hero card holds a 1912 × 371 panorama in a wide box, so object-cover
+   * crops it hard. Panning object-position across 0 → 100% → 0 reveals the
+   * whole frame in one sweep and back, and needs no measuring: it adapts to
+   * every card width by itself.
+   */
+  .pan-once {
+    object-position: 0% 50%;
+    animation: eq-pan 17s ease-in-out 1 both;
+  }
+}
+
+@keyframes eq-pan {
+  0%,
+  100% {
+    object-position: 0% 50%;
+  }
+
+  50% {
+    object-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pan-once {
+    animation: none;
+  }
 }

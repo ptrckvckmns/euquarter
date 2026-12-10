@@ -5,6 +5,7 @@ import { useMeta } from '@/lib/meta';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { ListingCard, EventRow } from '@/components/Cards';
 import { HomeSlider } from '@/components/HomeSlider';
+import { PanImage } from '@/components/PanImage';
 
 export default function Home() {
   const { settings, categories, neighborhoods, loading, error } = useMeta();
@@ -85,10 +86,14 @@ export default function Home() {
 
           <div className="relative">
             <div className="card overflow-hidden p-0 shadow-[0_24px_60px_-42px_rgba(18,22,15,0.45)]">
-              <img
-                src="/images/hero.svg"
-                alt="Illustration of the European Quarter around Place du Luxembourg"
-                className="h-56 w-full object-cover sm:h-64"
+              <PanImage
+                src="/images/slider/eq-01-1912.webp"
+                srcSet="/images/slider/eq-01-960.webp 960w, /images/slider/eq-01-1912.webp 1912w"
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                alt="The fountain in Leopold Park, with classical town houses on the left and the European Parliament behind the trees."
+                width={1912}
+                height={371}
+                className="h-56 overflow-hidden bg-dark sm:h-64"
               />
               <div className="space-y-3 p-6">
                 <p className="kicker">Around the squares</p>
