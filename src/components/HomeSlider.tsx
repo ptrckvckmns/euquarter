@@ -8,9 +8,9 @@ import { useEffect, useRef, useState } from 'react';
 const SLIDES = [
   {
     file: 'eq-01',
-    title: 'Leopold Park',
-    note: 'The fountain, with the Parliament rising behind the trees.',
-    alt: 'A fountain in Leopold Park with classical Brussels town houses on the left and the glass front of the European Parliament behind the trees.',
+    title: 'Square Marie-Louise',
+    note: 'The pond at golden hour, with the Parliament rising behind the trees.',
+    alt: 'The pond in Square Marie-Louise at golden hour, with classical Brussels town houses on the left and the glass front of the European Parliament behind the trees.',
   },
   {
     file: 'eq-02',

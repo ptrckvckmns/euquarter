@@ -65,7 +65,7 @@ export default function Share() {
         <div className="wrap py-14 md:py-20">
           <p className="kicker">Share a project</p>
           <h1 className="mt-3 max-w-2xl text-4xl leading-tight text-ink sm:text-5xl">
-            The guide only works if neighbours fill it in.
+            The guide only works if people fill it in.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft">
             Suggest a place, an activity or an event — or send us a correction. Everything is read by a human
@@ -169,7 +169,7 @@ export default function Share() {
                   value={form.message}
                   onChange={update('message')}
                   className="field resize-y"
-                  placeholder="What is it, where is it, and why should the neighbours know?"
+                  placeholder="What is it, where is it, and why should others know?"
                 />
               </div>
 
@@ -210,8 +210,8 @@ export default function Share() {
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               Write to us directly and we will pick it up from there.
             </p>
-            <a href="mailto:hello@euquarter.example" className="mt-3 block text-sm font-medium text-green hover:underline">
-              hello@euquarter.example
+            <a href="mailto:info@live-communication.info" className="mt-3 block text-sm font-medium text-green hover:underline">
+              info@live-communication.info
             </a>
           </div>
         </aside>

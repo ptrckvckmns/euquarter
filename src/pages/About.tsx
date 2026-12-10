@@ -57,10 +57,10 @@ export default function About() {
           <div className="card p-6">
             <p className="kicker">Get in touch</p>
             <a
-              href={`mailto:${settings.contact_email ?? 'hello@euquarter.example'}`}
+              href={`mailto:${settings.contact_email ?? 'info@live-communication.info'}`}
               className="mt-3 block break-words text-sm font-medium text-ink hover:text-green"
             >
-              {settings.contact_email ?? 'hello@euquarter.example'}
+              {settings.contact_email ?? 'info@live-communication.info'}
             </a>
             <p className="mt-3 text-xs leading-relaxed text-ink-soft/80">
               For corrections, partnerships, or if you would like to help keep the directory accurate.

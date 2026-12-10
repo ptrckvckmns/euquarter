@@ -32,20 +32,20 @@ export default function Home() {
 
   const heroKicker = settings.hero_kicker ?? 'Welcome to the EU Quarter in Brussels';
   const heroTitle = settings.hero_title ?? 'The EU Quarter';
-  const heroSubtitle = settings.hero_subtitle ?? 'Your neighbours’ guide to living well around Luxembourg, Schuman and Jourdan.';
+  const heroSubtitle = settings.hero_subtitle ?? 'A welcoming guide to the European Quarter — for neighbours, for expats who already live here, and for anyone planning the move. Around Luxembourg, Schuman, Jourdan and Marie-Louise.';
 
   return (
     <>
       {/* ------------------------------- hero ------------------------------- */}
-      <section className="relative overflow-hidden border-b border-line">
+      <section className="relative overflow-hidden border-b-2 border-green-bright/30">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(125%_100%_at_78%_0%,#ffffff_0%,#f5f5f0_46%,#e9e9e0_100%)]" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-28 -top-28 -z-10 h-[28rem] w-[28rem] rounded-full border-[18px] border-green-bright/[0.07]"
+          className="pointer-events-none absolute -right-28 -top-28 -z-10 h-[28rem] w-[28rem] rounded-full border-[18px] border-green-bright/[0.12]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-6 top-16 -z-10 h-[15rem] w-[15rem] rounded-full bg-green-bright/[0.06]"
+          className="pointer-events-none absolute -right-6 top-16 -z-10 h-[15rem] w-[15rem] rounded-full bg-green-bright/[0.08]"
         />
 
         <div className="wrap grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.15fr_0.85fr]">
@@ -68,7 +68,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <dl className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6">
+            <dl className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t-2 border-green-bright/35 pt-6">
               {[
                 { label: 'Places & services', value: Object.values(counts).reduce((a, b) => a + b, 0) },
                 { label: 'Categories', value: categories.length || 9 },
@@ -78,7 +78,7 @@ export default function Home() {
                   <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink-soft/70">
                     {stat.label}
                   </dt>
-                  <dd className="mt-1 font-display text-2xl text-ink">{stat.value}</dd>
+                  <dd className="mt-1 font-display text-2xl font-bold text-green">{stat.value}</dd>
                 </div>
               ))}
             </dl>
@@ -90,7 +90,7 @@ export default function Home() {
                 src="/images/slider/eq-01-1912.webp"
                 srcSet="/images/slider/eq-01-960.webp 960w, /images/slider/eq-01-1912.webp 1912w"
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                alt="The fountain in Leopold Park, with classical town houses on the left and the European Parliament behind the trees."
+                alt="The pond in Square Marie-Louise at golden hour, with classical town houses on the left and the European Parliament behind the trees."
                 width={1912}
                 height={371}
                 className="h-56 overflow-hidden bg-dark sm:h-64"
@@ -102,7 +102,7 @@ export default function Home() {
                     <li key={hood.slug}>
                       <Link
                         to={`/directory?neighborhood=${hood.slug}`}
-                        className="inline-flex items-center rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:border-green hover:text-ink"
+                        className="inline-flex items-center rounded-full border border-green-bright/50 bg-paper px-3 py-1.5 text-xs font-medium text-green transition-colors hover:border-dark hover:bg-green hover:text-white"
                       >
                         {hood.name}
                       </Link>
@@ -110,7 +110,7 @@ export default function Home() {
                   ))}
                 </ul>
                 <p className="text-sm leading-relaxed text-ink-soft">
-                  From Place du Luxembourg to the city centre, Saint-Josse, Ixelles and Etterbeek.
+                  From Place du Luxembourg and Marie-Louise to the city centre, Saint-Josse, Ixelles and Etterbeek.
                 </p>
               </div>
             </div>
@@ -135,14 +135,14 @@ export default function Home() {
             <p className="text-sm text-ink-soft/80">
               Best activities, finance &amp; insurance tips, real estate, wellbeing, bars, pubs and restaurants —
               plus everything organised in the quarter, from garage sales to ballet classes, volleyball teams and
-              rugby games.
+              rugby games. Whether you already live here, arrived last month, or are still planning the move.
             </p>
           </div>
         </div>
       </section>
 
       {/* ----------------------------- categories --------------------------- */}
-      <section className="border-y border-line bg-paper-dim/40 py-16 md:py-20">
+      <section className="border-y-2 border-green-bright/25 bg-green-bright/[0.045] py-16 md:py-20">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -159,7 +159,7 @@ export default function Home() {
                   to={`/directory?category=${category.slug}`}
                   className="card group flex h-full items-start gap-4 p-5"
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ink/[0.055] text-ink transition-colors group-hover:bg-green-bright/15 group-hover:text-green">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-green-bright/15 text-green ring-1 ring-inset ring-green-bright/25 transition-colors group-hover:bg-green group-hover:text-white group-hover:ring-green">
                     <CategoryIcon name={category.icon} />
                   </span>
                   <span className="min-w-0">
@@ -196,7 +196,7 @@ export default function Home() {
       )}
 
       {/* -------------------------------- events ---------------------------- */}
-      <section className="border-t border-line bg-dark py-16 text-paper md:py-20">
+      <section className="border-t-2 border-green-bright/40 bg-dark py-16 text-paper md:py-20">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -225,7 +225,7 @@ export default function Home() {
 
       {/* --------------------------------- cta ------------------------------ */}
       <section className="wrap py-16 md:py-20">
-        <div className="card flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <div className="card flex flex-col items-start gap-6 border-green-bright/40 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div className="max-w-xl">
             <p className="kicker">Share a project</p>
             <h2 className="mt-3 text-2xl leading-snug text-ink sm:text-3xl">

@@ -101,11 +101,33 @@
   }
 
   .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-green);
+  }
+
+  /* A short green dash — the "fine line" from the brand sheet, never full width. */
+  .kicker::before {
+    content: '';
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--color-green-bright);
+  }
+
+  /* Free-standing accent rule for places without a kicker. */
+  .rule-green {
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--color-green-bright);
   }
 
   .card {
@@ -134,23 +156,28 @@
     cursor: pointer;
   }
 
+  /* Green by default, ink on hover. */
   .btn-primary {
-    background: var(--color-ink);
+    background: var(--color-green);
+    border-color: var(--color-green);
     color: #fff;
   }
 
   .btn-primary:hover {
-    background: var(--color-green);
+    background: var(--color-dark);
+    border-color: var(--color-dark);
   }
 
   .btn-ghost {
-    border-color: var(--color-line);
-    color: var(--color-ink);
+    border-color: var(--color-green-bright);
+    color: var(--color-green);
     background: #fff;
   }
 
   .btn-ghost:hover {
-    border-color: var(--color-green);
+    border-color: var(--color-dark);
+    color: var(--color-dark);
+    background: #fff;
   }
 
   .field {

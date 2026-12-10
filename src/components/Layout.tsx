@@ -128,8 +128,9 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="lg:col-span-2">
             <Logo className="h-[22px] w-auto" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">
-              {settings.footer_note ?? 'Made by neighbours, for neighbours.'} A welcoming guide to the
-              European Quarter — Place du Luxembourg, Schuman, Jourdan and around.
+              {settings.footer_note ?? 'A welcoming guide to the European Quarter.'} For neighbours, expats
+              already here and anyone planning the move — Place du Luxembourg, Schuman, Jourdan,
+              Marie-Louise and around.
             </p>
           </div>
 
@@ -155,8 +156,8 @@ export function Layout({ children }: { children: ReactNode }) {
             <h2 className="kicker">Get in touch</h2>
             <ul className="mt-3 space-y-2 text-sm text-ink-soft">
               <li>
-                <a href={`mailto:${settings.contact_email ?? 'hello@euquarter.example'}`} className="hover:text-ink">
-                  {settings.contact_email ?? 'hello@euquarter.example'}
+                <a href={`mailto:${settings.contact_email ?? 'info@live-communication.info'}`} className="hover:text-ink">
+                  {settings.contact_email ?? 'info@live-communication.info'}
                 </a>
               </li>
               <li>

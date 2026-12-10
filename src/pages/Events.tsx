@@ -50,7 +50,8 @@ export default function Events() {
           <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">The quarter&rsquo;s calendar</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-paper/70">
             Club nights, language exchanges, garage sales, ballet classes, volleyball, rugby screenings and
-            everything else neighbours have organised. All of it happens within walking distance of the squares.
+            everything else organised in the quarter. Whether you have lived here for years or are still
+            planning the move, all of it happens within walking distance of the squares.
           </p>
           <Link to="/share" className="btn btn-ghost mt-8 border-white/25 bg-transparent text-paper hover:border-green-light">
             Add an event
