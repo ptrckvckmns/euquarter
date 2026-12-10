@@ -5,8 +5,18 @@ import { useMeta } from '@/lib/meta';
 const NAV = [
   { to: '/directory', label: 'Directory' },
   { to: '/events', label: "What's on" },
+  { to: '/guide', label: 'Living here' },
   { to: '/about', label: 'About us' },
-  { to: '/share', label: 'Share a project' },
+];
+
+/* The guide has its own sub-navigation in the footer. */
+const GUIDE_LINKS = [
+  { to: '/guide/moving', label: 'Moving here' },
+  { to: '/guide/administration', label: 'Commune & paperwork' },
+  { to: '/guide/housing', label: 'Housing' },
+  { to: '/guide/taxes', label: 'Taxes & EU staff' },
+  { to: '/guide/public-transport', label: 'Getting around' },
+  { to: '/guide/schools', label: 'Schools' },
 ];
 
 /*
@@ -145,6 +155,11 @@ export function Layout({ children }: { children: ReactNode }) {
                 </li>
               ))}
               <li>
+                <Link to="/share" className="hover:text-ink">
+                  Share a project
+                </Link>
+              </li>
+              <li>
                 <Link to="/admin" className="hover:text-ink">
                   Editors
                 </Link>
@@ -153,24 +168,41 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
 
           <div>
-            <h2 className="kicker">Get in touch</h2>
+            <h2 className="kicker">Living here</h2>
             <ul className="mt-3 space-y-2 text-sm text-ink-soft">
+              {GUIDE_LINKS.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="hover:text-ink">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
               <li>
-                <a href={`mailto:${settings.contact_email ?? 'info@live-communication.info'}`} className="hover:text-ink">
-                  {settings.contact_email ?? 'info@live-communication.info'}
-                </a>
-              </li>
-              <li>
-                <Link to="/share" className="hover:text-ink">
-                  Suggest a place or activity
-                </Link>
-              </li>
-              <li>
-                <Link to="/share#newsletter" className="hover:text-ink">
-                  Join the newsletter
+                <Link to="/guide" className="font-medium text-green hover:text-ink">
+                  All chapters
                 </Link>
               </li>
             </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-line">
+          <div className="wrap grid gap-6 py-6 sm:grid-cols-2">
+            <div className="space-y-1.5 text-sm text-ink-soft">
+              <p className="kicker">Get in touch</p>
+              <a
+                href={`mailto:${settings.contact_email ?? 'info@live-communication.info'}`}
+                className="block break-words hover:text-ink"
+              >
+                {settings.contact_email ?? 'info@live-communication.info'}
+              </a>
+              <Link to="/share" className="block hover:text-ink">
+                Suggest a place or activity
+              </Link>
+              <Link to="/share#newsletter" className="block hover:text-ink">
+                Join the newsletter
+              </Link>
+            </div>
           </div>
         </div>
 

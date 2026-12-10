@@ -212,6 +212,12 @@
     color: var(--color-ink-soft);
   }
 
+  .prose-guide-p {
+    margin-bottom: 1.1rem;
+    line-height: 1.75;
+    color: var(--color-ink-soft);
+  }
+
   /* The mark itself: ring with the dot at 45 degrees, in CSS. */
   .ring-mark {
     position: relative;

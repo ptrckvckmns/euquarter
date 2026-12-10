@@ -6,6 +6,8 @@ import Directory from '@/pages/Directory';
 import ListingDetail from '@/pages/ListingDetail';
 import Events from '@/pages/Events';
 import About from '@/pages/About';
+import Guide from '@/pages/Guide';
+import GuideChapter from '@/pages/GuideChapter';
 import Share from '@/pages/Share';
 import Admin from '@/pages/Admin';
 import NotFound from '@/pages/NotFound';
@@ -19,6 +21,8 @@ export default function App() {
           <Route path="/directory" element={<Directory />} />
           <Route path="/directory/:slug" element={<ListingDetail />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/guide" element={<Guide />} />
+          <Route path="/guide/:slug" element={<GuideChapter />} />
           <Route path="/about" element={<About />} />
           <Route path="/share" element={<Share />} />
           <Route path="/admin" element={<Admin />} />

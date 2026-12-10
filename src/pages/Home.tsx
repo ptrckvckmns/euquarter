@@ -223,6 +223,50 @@ export default function Home() {
         </div>
       </section>
 
+      {/* -------------------------------- guide ----------------------------- */}
+      <section className="wrap py-16 md:py-20">
+        <div className="grid gap-10 lg:grid-cols-[0.32fr_0.68fr]">
+          <div>
+            <p className="kicker">Living here</p>
+            <h2 className="mt-3 text-3xl leading-tight text-ink sm:text-4xl">
+              How Brussels actually works.
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              Eleven chapters on the things nobody explains when you arrive.
+            </p>
+            <Link to="/guide" className="btn btn-primary mt-6">
+              Open the guide
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
+          </div>
+
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {[
+              { to: '/guide/moving', label: 'Moving here', note: 'The order of operations, and the two hard deadlines' },
+              { to: '/guide/housing', label: 'Housing', note: 'Deposits, leases and what a landlord may ask' },
+              { to: '/guide/taxes', label: 'Taxes', note: 'Employees, and why EU salaries are not taxed here' },
+              { to: '/guide/public-transport', label: 'Getting around', note: 'De Lijn, TEC, MIVB, NMBS — and Brupass' },
+              { to: '/guide/schools', label: 'Schools', note: 'The four systems and the European Schools' },
+              { to: '/guide/administration', label: 'Paperwork', note: 'The commune, in eight working days' },
+            ].map((item) => (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  className="group flex h-full flex-col rounded-xl border border-line bg-white/70 p-4 transition-colors hover:border-green-bright hover:bg-white"
+                >
+                  <span className="font-display text-base leading-snug text-ink group-hover:text-green">
+                    {item.label}
+                  </span>
+                  <span className="mt-1 text-xs leading-relaxed text-ink-soft">{item.note}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* --------------------------------- cta ------------------------------ */}
       <section className="wrap py-16 md:py-20">
         <div className="card flex flex-col items-start gap-6 border-green-bright/40 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">

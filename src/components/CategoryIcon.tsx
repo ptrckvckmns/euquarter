@@ -54,6 +54,34 @@ const paths: Record<string, ReactNode> = {
       <path d="M12 9.5 13.2 12l2.3 1.2L13.2 14.4 12 17l-1.2-2.6L8.5 13.2 10.8 12 12 9.5Z" />
     </>
   ),
+  graph: (
+    <>
+      <path d="M4 20V4" />
+      <path d="M4 20h16" />
+      <path d="M7.5 16.5 11 12l3 2.5 5-6.5" />
+    </>
+  ),
+  doc: (
+    <>
+      <path d="M6 3h8l4 4v14H6V3Z" />
+      <path d="M14 3v4h4" />
+      <path d="M9 12h6M9 16h6" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18" />
+      <path d="M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3Z" />
+    </>
+  ),
+  card: (
+    <>
+      <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+      <path d="M3 10h18" />
+      <path d="M7 15h4" />
+    </>
+  ),
 };
 
 export function CategoryIcon({ name, className = 'h-5 w-5' }: { name: string; className?: string }) {

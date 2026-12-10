@@ -2,7 +2,7 @@
   "name": "euquarter",
   "version": "1.0.0",
   "private": true,
-  "description": "Welcome to the EU Quarter in Brussels — a welcoming guide to activities, finance & insurance, real estate, wellbeing, bars, pubs and restaurants around Square Luxembourg, Schuman and Jourdan.",
+  "description": "Welcome to the EU Quarter in Brussels \u2014 a welcoming guide to activities, finance & insurance, real estate, wellbeing, bars, pubs and restaurants around Square Luxembourg, Schuman and Jourdan.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -18,7 +18,8 @@
     "db:seed:remote": "wrangler d1 execute euquarter-db --remote --file=./db/seed.sql",
     "db:reset:local": "rm -rf .wrangler/state/v3/d1 && npm run db:migrate:local && npm run db:seed:local",
     "deploy": "npm run build && wrangler deploy",
-    "lint": "npm run typecheck"
+    "lint": "npm run typecheck",
+    "sitemap": "node scripts/make-sitemap.mjs"
   },
   "dependencies": {
     "hono": "^4.9.2",
