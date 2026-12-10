@@ -1,16 +1,49 @@
-# Moving `euquarter.eu` to Cloudflare
+# `euquarter.eu` on Cloudflare
 
-The zone already exists in Cloudflare (status **pending**) and is waiting on a nameserver
-change at **easyhost.be**. Nothing else can go live on the domain until that happens.
+> **Status: DONE.** The zone is **active** on Cloudflare, the nameservers point at
+> `alexis.ns.cloudflare.com` / `annabel.ns.cloudflare.com`, the mail records survived the
+> move, the Worker is bound to both the apex and `www`, and `www` 301-redirects to the
+> apex. Sections 1–5 below are kept as the historical record of how the move was made and
+> as the rollback reference — you do not need to perform them again.
+>
+> Verified 2026-12-10:
+> - `https://euquarter.eu/` → 200, serving the Worker
+> - `https://www.euquarter.eu/` → 301 → `https://euquarter.eu/`
+> - `curl https://euquarter.eu/api/health` → `{"ok":true,...}`
 
-Cloudflare wants:
+## The redirect rule (what was added last)
+
+The `www` → apex redirect is a **zone-level Single Redirect rule**, not Worker code.
+That matters because `wrangler.jsonc` sets `run_worker_first: ["/api/*"]`, so the Worker
+never sees ordinary page requests — a redirect in Hono would never fire.
+
+Cloudflare → `euquarter.eu` → **Rules → Redirect Rules**, one rule:
+
+| Field | Value |
+| --- | --- |
+| When incoming requests match | `http.host eq "www.euquarter.eu"` |
+| Type | Dynamic |
+| Status code | 301 |
+| Target URL | `concat("https://euquarter.eu", http.request.uri.path)` |
+| Preserve query string | on |
+
+The API equivalent (needs *Zone → Rules & Configuration → Single Redirect → Edit*):
+
+```
+PUT /zones/{zone_id}/rulesets/phases/http_request_dynamic_redirect/entrypoint
+```
+
+## What this originally looked like
+
+When the plan below was written the zone sat in Cloudflare with status **pending**,
+waiting on a nameserver change at **easyhost.be**. Cloudflare wanted:
 
 ```
 alexis.ns.cloudflare.com
 annabel.ns.cloudflare.com
 ```
 
-easyhost currently has:
+easyhost had:
 
 ```
 ns1.easyhost.be
@@ -18,9 +51,9 @@ ns2.easyhost.be
 ns3.easyhost.be
 ```
 
-> **The mail records are the risk.** `euquarter.eu` hosts live email at MailProtect
-> (Combell). If you flip the nameservers before those records exist in Cloudflare,
-> inbound mail stops. Do Section 2 *before* Section 3.
+> **The mail records were the risk.** `euquarter.eu` hosts live email at MailProtect
+> (Combell). Flipping the nameservers before those records existed in Cloudflare would
+> have stopped inbound mail. Section 2 had to be done *before* Section 3.
 
 ---
 
@@ -107,9 +140,9 @@ Typically minutes; can take a few hours; easyhost may also enforce a delay.
 
 ---
 
-## Section 4 — Attach the domain to the Worker
+## Section 4 — Attach the domain to the Worker *(done)*
 
-Once the zone is active, bind the Worker to the apex and `www`:
+Both hosts are bound to the `euquarter` Worker as Custom Domains:
 
 **Cloudflare → Workers & Pages → euquarter → Settings → Domains & Routes → Add
 → Custom domain** for both:
@@ -119,29 +152,35 @@ euquarter.eu
 www.euquarter.eu
 ```
 
-This creates the DNS records automatically and provisions the certificate.
-Pick one canonical host and redirect the other (Cloudflare → Rules → Redirect Rules),
-so the site does not answer on two hosts.
+This created the DNS records automatically and provisioned the certificates. The apex is
+the canonical host; `www` 301-redirects to it (see "The redirect rule" above), so the
+site does not answer on two hosts.
 
 ---
 
 ## Section 5 — Verify
 
+All of the below passed on 2026-12-10:
+
 ```bash
 # Nameservers now Cloudflare?
-dig +short NS euquarter.eu
+dig +short NS euquarter.eu          # alexis.ns / annabel.ns.cloudflare.com
 
 # Mail records survived?
-dig +short MX euquarter.eu
-dig +short TXT euquarter.eu
-dig +short TXT _dmarc.euquarter.eu
+dig +short MX euquarter.eu          # mx.mailprotect.be, mx.backup.mailprotect.be
+dig +short TXT euquarter.eu         # v=spf1 mx a include:_spf.relay.mailprotect.be ~all
+dig +short TXT _dmarc.euquarter.eu  # v=DMARC1;p=none;
 
 # Does the site answer on the real domain?
-curl -sI https://euquarter.eu | head -1
-curl -s https://euquarter.eu/api/health
+curl -sI https://euquarter.eu       # 200
+curl -s https://euquarter.eu/api/health   # {"ok":true,...}
+
+# Does www redirect to the apex?
+curl -sI https://www.euquarter.eu   # 301 -> https://euquarter.eu/
 ```
 
-Then send yourself a test email to a `@euquarter.eu` address and confirm it arrives.
+Still worth doing once by hand: send a test email to a `@euquarter.eu` address and
+confirm it arrives.
 
 ---
 
@@ -153,9 +192,24 @@ Cloudflare is destroyed by switching back.
 
 ---
 
-## What I could not do
+## Token permissions
 
-The API token in use can read Workers, D1, DNS zones, Worker routes and Worker custom
-domains, but **`GET /zones/{id}/dns_records` returns 403 Authentication error** — the token
-has no *DNS: Edit* permission. So the records in Section 2 must be created by you in the
-dashboard, or the token needs that permission added first.
+The API token lives in `.env.cloudflare` (git-ignored) as `CLOUDFLARE_API_TOKEN`, with
+`CLOUDFLARE_ACCOUNT_ID` beside it. It is scoped to the `euquarter.eu` zone and needs:
+
+| Permission group | Access | Used for |
+| --- | --- | --- |
+| Workers Scripts | Edit | `wrangler deploy` |
+| D1 | Edit | `wrangler d1 migrations apply --remote` |
+| DNS | Read (+ Edit to change records) | inspecting records |
+| Zone | Read | zone metadata |
+| Zone Settings | Read + Edit | zone configuration |
+| **Rules & Configuration → Single Redirect** | **Edit** | the `www` 301 redirect |
+
+Without *Single Redirect: Edit*, `GET /zones/{id}/rulesets` returns **403 Authentication
+error** and the redirect rule cannot be created or read. That was the blocker when this
+document was first written; the permission is now granted.
+
+Note: a redirect **cannot** be done in the Worker instead. `wrangler.jsonc` sets
+`run_worker_first: ["/api/*"]`, so the Worker never receives ordinary page requests —
+only the asset server does. A Hono-level redirect would never fire.
