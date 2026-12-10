@@ -1,9 +1,39 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api, type Listing } from '@/lib/api';
 import { useMeta } from '@/lib/meta';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { ListingCard } from '@/components/Cards';
+
+/**
+ * Invitation tile that sits *inside* the results grid rather than only in the
+ * empty state, so readers who already have something to suggest still see it
+ * after scrolling a long list.
+ */
+function SuggestCard() {
+  return (
+    <li className="h-full">
+      <a
+        href="/share"
+        className="card group flex h-full flex-col items-start justify-center border-2 border-dashed border-green-bright/45 bg-green-bright/[0.04] p-6 transition-colors hover:border-green hover:bg-green-bright/[0.08]"
+      >
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-green text-white">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+          </svg>
+        </span>
+        <p className="mt-4 font-display text-lg leading-snug text-ink">Know a place we&rsquo;ve missed?</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
+          Tell us about a bar, a club, a shop or an activity. We check every suggestion by hand
+          before it goes live.
+        </p>
+        <span className="mt-4 text-xs font-semibold uppercase tracking-wider text-green group-hover:underline">
+          Suggest a place
+        </span>
+      </a>
+    </li>
+  );
+}
 
 export default function Directory() {
   const { categories, neighborhoods, loading: metaLoading } = useMeta();
@@ -201,9 +231,15 @@ export default function Directory() {
               </ul>
             ) : (
               <ul className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                {listings.map((listing) => (
-                  <ListingCard key={listing.slug} listing={listing} />
+                {listings.map((listing, index) => (
+                  <Fragment key={listing.slug}>
+                    <ListingCard listing={listing} />
+                    {/* Drop the invitation into the grid every six cards, so it sits
+                        among the results instead of only appearing when nothing is found. */}
+                    {(index + 1) % 6 === 0 && <SuggestCard />}
+                  </Fragment>
                 ))}
+                {listings.length > 0 && listings.length < 6 && <SuggestCard />}
               </ul>
             )}
           </section>
