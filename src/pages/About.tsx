@@ -6,7 +6,11 @@ export default function About() {
 
   return (
     <>
-      <section className="border-b border-line bg-[radial-gradient(120%_90%_at_80%_0%,#fffdf8_0%,#f6f1e6_50%,#efe7d7_100%)]">
+      <section className="relative overflow-hidden border-b border-line bg-[radial-gradient(125%_100%_at_82%_0%,#ffffff_0%,#f5f5f0_50%,#e9e9e0_100%)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 -top-24 h-[20rem] w-[20rem] rounded-full border-[14px] border-green-bright/[0.07]"
+        />
         <div className="wrap py-16 md:py-24">
           <p className="kicker">About us</p>
           <h1 className="mt-4 max-w-3xl text-4xl leading-[1.1] text-ink sm:text-5xl">
@@ -54,7 +58,7 @@ export default function About() {
             <p className="kicker">Get in touch</p>
             <a
               href={`mailto:${settings.contact_email ?? 'hello@euquarter.example'}`}
-              className="mt-3 block break-words text-sm font-medium text-ink hover:text-brass"
+              className="mt-3 block break-words text-sm font-medium text-ink hover:text-green"
             >
               {settings.contact_email ?? 'hello@euquarter.example'}
             </a>

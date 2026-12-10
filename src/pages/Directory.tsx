@@ -163,7 +163,7 @@ export default function Directory() {
                   : `${total} ${total === 1 ? 'place' : 'places'}${debounced ? ` for “${debounced}”` : ''}`}
               </p>
               {hasFilters && (
-                <button type="button" onClick={clearAll} className="text-xs font-semibold uppercase tracking-wider text-brass hover:underline">
+                <button type="button" onClick={clearAll} className="text-xs font-semibold uppercase tracking-wider text-green hover:underline">
                   Reset
                 </button>
               )}

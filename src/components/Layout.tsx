@@ -9,25 +9,31 @@ const NAV = [
   { to: '/share', label: 'Share a project' },
 ];
 
-function Monogram() {
+/*
+ * "Ring & Punt" mark, at the exact proportions of the brand sheet:
+ * outer radius 33.1075, ring line 13.905 (= 0.42 × outer radius),
+ * dot radius 9.932 (= 0.30 × outer radius) at 45° bottom-right.
+ * Ring takes currentColor so it works on paper and on dark.
+ */
+export function Mark({ className = 'h-9 w-9', dot = true }: { className?: string; dot?: boolean }) {
   return (
-    <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
-      <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.35" />
-      <circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" strokeWidth="0.9" opacity="0.55" />
-      {Array.from({ length: 12 }).map((_, index) => {
-        const angle = (index * Math.PI) / 6;
-        return (
-          <circle
-            key={index}
-            cx={20 + Math.cos(angle) * 12}
-            cy={20 + Math.sin(angle) * 12}
-            r="1.35"
-            fill="currentColor"
-          />
-        );
-      })}
-      <circle cx="20" cy="20" r="2.6" fill="currentColor" />
+    <svg viewBox="-33.108 -33.108 75.23 75.23" className={className} aria-hidden="true">
+      <circle cx="0" cy="0" r="26.155" fill="none" stroke="currentColor" strokeWidth="13.905" />
+      {dot && <circle cx="32.19" cy="32.19" r="9.932" className="fill-green-bright" />}
     </svg>
+  );
+}
+
+/* The full lockup as delivered in public/images/logo. */
+function Logo({ variant = 'positief', className = 'h-[26px] w-auto' }: { variant?: 'positief' | 'negatief'; className?: string }) {
+  return (
+    <img
+      src={`/images/logo/01-logo/EQ-logo-horizontaal-${variant}.svg`}
+      alt="EUQuarter"
+      className={className}
+      width={2600}
+      height={387}
+    />
   );
 }
 
@@ -52,14 +58,11 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
         <div className="wrap flex h-16 items-center justify-between gap-6">
-          <Link to="/" className="flex items-center gap-3 text-ink">
-            <Monogram />
-            <span className="leading-tight">
-              <span className="block font-display text-[1.05rem] tracking-tight">{siteName}</span>
-              <span className="block text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-ink-soft/70">
-                Brussels · since 2019
-              </span>
+          <Link to="/" className="flex items-center gap-3 text-ink" aria-label={`${siteName} — home`}>
+            <span className="md:hidden">
+              <Mark className="h-8 w-8" />
             </span>
+            <Logo className="hidden h-[22px] w-auto md:block" />
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
@@ -123,10 +126,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer className="mt-24 border-t border-line bg-paper-dim/60">
         <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 text-ink">
-              <Monogram />
-              <span className="font-display text-lg">{siteName}</span>
-            </div>
+            <Logo className="h-[22px] w-auto" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">
               {settings.footer_note ?? 'Made by neighbours, for neighbours.'} A welcoming guide to the
               European Quarter — Place du Luxembourg, Schuman, Jourdan and around.

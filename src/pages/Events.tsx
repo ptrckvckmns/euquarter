@@ -44,15 +44,15 @@ export default function Events() {
 
   return (
     <>
-      <section className="border-b border-line bg-ink py-14 text-paper md:py-20">
+      <section className="border-b border-line bg-dark py-14 text-paper md:py-20">
         <div className="wrap">
-          <p className="kicker text-brass-soft">What&rsquo;s on</p>
+          <p className="kicker text-green-light">What&rsquo;s on</p>
           <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">The quarter&rsquo;s calendar</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-paper/70">
             Club nights, language exchanges, garage sales, ballet classes, volleyball, rugby screenings and
             everything else neighbours have organised. All of it happens within walking distance of the squares.
           </p>
-          <Link to="/share" className="btn btn-ghost mt-8 border-white/25 bg-transparent text-paper hover:border-brass-soft">
+          <Link to="/share" className="btn btn-ghost mt-8 border-white/25 bg-transparent text-paper hover:border-green-light">
             Add an event
           </Link>
         </div>
@@ -64,7 +64,7 @@ export default function Events() {
             type="button"
             onClick={() => setCategory('')}
             className={`rounded-full px-4 py-2 text-sm font-medium ${
-              !category ? 'bg-ink text-white' : 'border border-line bg-white text-ink-soft hover:border-brass'
+              !category ? 'bg-ink text-white' : 'border border-line bg-white text-ink-soft hover:border-green'
             }`}
           >
             Everything
@@ -75,7 +75,7 @@ export default function Events() {
               type="button"
               onClick={() => setCategory(category === item.slug ? '' : item.slug)}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ${
-                category === item.slug ? 'bg-ink text-white' : 'border border-line bg-white text-ink-soft hover:border-brass'
+                category === item.slug ? 'bg-ink text-white' : 'border border-line bg-white text-ink-soft hover:border-green'
               }`}
             >
               <CategoryIcon name={item.icon} className="h-3.5 w-3.5" />
@@ -107,7 +107,7 @@ export default function Events() {
           <div className="mt-10 space-y-12">
             {grouped.map(([month, items]) => (
               <section key={month}>
-                <h2 className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-brass">{month}</h2>
+                <h2 className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-green">{month}</h2>
                 <ul className="mt-4 divide-y divide-line border-y border-line">
                   {items.map((event) => {
                     const date = new Date(event.start_at);
@@ -116,7 +116,7 @@ export default function Events() {
                       <li key={event.slug} className="py-5">
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
                           <div className="w-16 shrink-0 rounded-lg border border-line bg-white py-2 text-center">
-                            <span className="block text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-brass">
+                            <span className="block text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-green">
                               {valid ? date.toLocaleDateString('en-GB', { month: 'short' }) : '---'}
                             </span>
                             <span className="block font-display text-2xl leading-none text-ink">
@@ -141,7 +141,7 @@ export default function Events() {
                               </p>
                             )}
                             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft/70">
-                              {event.recurrence && <span className="text-brass">{event.recurrence}</span>}
+                              {event.recurrence && <span className="text-green">{event.recurrence}</span>}
                               {event.organizer && <span>Organised by {event.organizer}</span>}
                               {event.price && <span>{event.price}</span>}
                             </div>

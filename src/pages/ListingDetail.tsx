@@ -101,7 +101,7 @@ export default function ListingDetail() {
             )}
           </nav>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-brass">
+          <div className="mt-5 flex flex-wrap items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-green">
             {category && <CategoryIcon name={category.icon} className="h-3.5 w-3.5" />}
             <span>{category?.name ?? data.category_slug}</span>
             {data.neighborhood_name && (
@@ -140,7 +140,7 @@ export default function ListingDetail() {
                 <li key={tag}>
                   <Link
                     to={`/directory?q=${encodeURIComponent(tag)}`}
-                    className="inline-flex rounded-full border border-line bg-white px-3 py-1.5 text-xs text-ink-soft hover:border-brass hover:text-ink"
+                    className="inline-flex rounded-full border border-line bg-white px-3 py-1.5 text-xs text-ink-soft hover:border-green hover:text-ink"
                   >
                     {tag}
                   </Link>
@@ -214,7 +214,7 @@ export default function ListingDetail() {
 
           <div className="rounded-xl border border-dashed border-line p-5">
             <p className="text-sm leading-relaxed text-ink-soft">
-              Something changed? <Link to="/share" className="font-semibold text-brass hover:underline">Let us know</Link> and
+              Something changed? <Link to="/share" className="font-semibold text-green hover:underline">Let us know</Link> and
               we will update this page.
             </p>
           </div>

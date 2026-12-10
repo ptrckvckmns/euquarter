@@ -36,14 +36,14 @@ export default function Home() {
     <>
       {/* ------------------------------- hero ------------------------------- */}
       <section className="relative overflow-hidden border-b border-line">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_15%_0%,#fffdf8_0%,#f6f1e6_45%,#eee6d6_100%)]" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(125%_100%_at_78%_0%,#ffffff_0%,#f5f5f0_46%,#e9e9e0_100%)]" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 -z-10 h-[26rem] w-[26rem] rounded-full border border-brass/20"
+          className="pointer-events-none absolute -right-28 -top-28 -z-10 h-[28rem] w-[28rem] rounded-full border-[18px] border-green-bright/[0.07]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-10 top-10 -z-10 h-[18rem] w-[18rem] rounded-full border border-brass/15"
+          className="pointer-events-none absolute -right-6 top-16 -z-10 h-[15rem] w-[15rem] rounded-full bg-green-bright/[0.06]"
         />
 
         <div className="wrap grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.15fr_0.85fr]">
@@ -83,7 +83,7 @@ export default function Home() {
           </div>
 
           <div className="relative">
-            <div className="card overflow-hidden p-0 shadow-[0_24px_60px_-40px_rgba(20,33,61,0.5)]">
+            <div className="card overflow-hidden p-0 shadow-[0_24px_60px_-42px_rgba(18,22,15,0.45)]">
               <img
                 src="/images/hero.svg"
                 alt="Illustration of the European Quarter around Place du Luxembourg"
@@ -96,7 +96,7 @@ export default function Home() {
                     <li key={hood.slug}>
                       <Link
                         to={`/directory?neighborhood=${hood.slug}`}
-                        className="inline-flex items-center rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:border-brass hover:text-ink"
+                        className="inline-flex items-center rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:border-green hover:text-ink"
                       >
                         {hood.name}
                       </Link>
@@ -150,10 +150,7 @@ export default function Home() {
                   to={`/directory?category=${category.slug}`}
                   className="card group flex h-full items-start gap-4 p-5"
                 >
-                  <span
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
-                    style={{ backgroundColor: `${category.color}14`, color: category.color }}
-                  >
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ink/[0.055] text-ink transition-colors group-hover:bg-green-bright/15 group-hover:text-green">
                     <CategoryIcon name={category.icon} />
                   </span>
                   <span className="min-w-0">
@@ -161,7 +158,7 @@ export default function Home() {
                     <span className="mt-1 block text-sm leading-relaxed text-ink-soft line-clamp-2">
                       {category.description}
                     </span>
-                    <span className="mt-2 block text-xs font-semibold uppercase tracking-[0.1em] text-brass">
+                    <span className="mt-2 block text-xs font-semibold uppercase tracking-[0.1em] text-green">
                       {counts[category.slug] ?? 0} listed
                     </span>
                   </span>
@@ -190,14 +187,14 @@ export default function Home() {
       )}
 
       {/* -------------------------------- events ---------------------------- */}
-      <section className="border-t border-line bg-ink py-16 text-paper md:py-20">
+      <section className="border-t border-line bg-dark py-16 text-paper md:py-20">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="kicker text-brass-soft">What&rsquo;s on</p>
+              <p className="kicker text-green-light">What&rsquo;s on</p>
               <h2 className="mt-3 text-3xl leading-tight sm:text-4xl">Coming up in the quarter</h2>
             </div>
-            <Link to="/events" className="btn btn-ghost border-white/25 bg-transparent text-paper hover:border-brass-soft">
+            <Link to="/events" className="btn btn-ghost border-white/25 bg-transparent text-paper hover:border-green-light">
               Full calendar
             </Link>
           </div>

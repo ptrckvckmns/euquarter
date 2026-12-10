@@ -250,7 +250,7 @@ function Listings() {
                     <StatusPill status={row.status} />
                   </td>
                   <td className="px-4 py-2.5 text-right">
-                    <button type="button" onClick={() => { setDraft(row); setIsNew(false); setError(null); }} className="text-xs font-semibold text-brass hover:underline">
+                    <button type="button" onClick={() => { setDraft(row); setIsNew(false); setError(null); }} className="text-xs font-semibold text-green hover:underline">
                       Edit
                     </button>
                     <button type="button" onClick={() => archive(row.slug)} className="ml-3 text-xs text-ink-soft/60 hover:text-red-700">
@@ -421,7 +421,7 @@ function EventsTab() {
                   </td>
                   <td className="px-4 py-2.5"><StatusPill status={row.status} /></td>
                   <td className="px-4 py-2.5 text-right">
-                    <button type="button" onClick={() => { setDraft(row); setIsNew(false); setError(null); }} className="text-xs font-semibold text-brass hover:underline">Edit</button>
+                    <button type="button" onClick={() => { setDraft(row); setIsNew(false); setError(null); }} className="text-xs font-semibold text-green hover:underline">Edit</button>
                     <button
                       type="button"
                       onClick={async () => { await admin.archiveEvent(row.slug).catch(() => {}); load(); }}
@@ -513,7 +513,7 @@ function Submissions() {
             type="button"
             onClick={() => setStatus(value)}
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider ${
-              status === value ? 'bg-ink text-white' : 'border border-line bg-white text-ink-soft hover:border-brass'
+              status === value ? 'bg-ink text-white' : 'border border-line bg-white text-ink-soft hover:border-green'
             }`}
           >
             {value || 'all'}
@@ -639,7 +639,7 @@ function DataTab() {
                 type="button"
                 onClick={() => setDataset(value)}
                 className={`rounded-full px-4 py-2 text-sm font-medium ${
-                  dataset === value ? 'bg-ink text-white' : 'border border-line bg-white text-ink-soft hover:border-brass'
+                  dataset === value ? 'bg-ink text-white' : 'border border-line bg-white text-ink-soft hover:border-green'
                 }`}
               >
                 {value}
@@ -668,7 +668,7 @@ function DataTab() {
         </p>
 
         <label
-          className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-line bg-paper-dim/30 px-6 py-10 text-center transition-colors hover:border-brass"
+          className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-line bg-paper-dim/30 px-6 py-10 text-center transition-colors hover:border-green"
         >
           <span className="text-sm font-medium text-ink">{busy ? 'Working…' : 'Choose a .csv, .xlsx or .xls file'}</span>
           <span className="mt-1 text-xs text-ink-soft/70">Up to 2000 rows per upload</span>
@@ -682,7 +682,7 @@ function DataTab() {
         </label>
 
         {message && (
-          <p className={`mt-4 rounded-lg p-3 text-sm ${failures.length ? 'bg-amber-50 text-amber-900' : 'bg-teal/10 text-teal'}`}>
+          <p className={`mt-4 rounded-lg p-3 text-sm ${failures.length ? 'bg-amber-50 text-amber-900' : 'bg-green/10 text-green'}`}>
             {message}
           </p>
         )}
@@ -776,7 +776,7 @@ function ContentTab() {
       {error && <p className="mt-3 text-xs text-red-700">{error}</p>}
       <div className="mt-5 flex items-center gap-3">
         <button type="submit" className="btn btn-primary">Save copy</button>
-        {saved && <span className="text-xs font-medium text-teal">Saved</span>}
+        {saved && <span className="text-xs font-medium text-green">Saved</span>}
       </div>
     </form>
   );
@@ -787,7 +787,7 @@ function ContentTab() {
 function StatusPill({ status }: { status: string }) {
   const tone =
     status === 'published' || status === 'accepted'
-      ? 'bg-teal/10 text-teal'
+      ? 'bg-green/10 text-green'
       : status === 'archived' || status === 'rejected' || status === 'spam'
         ? 'bg-ink/5 text-ink-soft/60'
         : 'bg-amber-100 text-amber-900';

@@ -10,10 +10,10 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const IMAGES = join(ROOT, 'public/images');
 
 const PALETTE = {
-  ink: '#14213d',
-  brass: '#b8893f',
-  paper: '#f6f1e6',
-  paperDeep: '#eee6d6',
+  ink: '#1d2421',
+  green: '#5da53e',
+  paper: '#f5f5f0',
+  paperDeep: '#e6e6dc',
 };
 
 const CATEGORIES = [
@@ -71,7 +71,7 @@ function placeholder({ color, motif }) {
   <circle cx="160" cy="100" r="52" fill="#fff" fill-opacity="0.55"/>
   <circle cx="160" cy="100" r="52" fill="none" stroke="${color}" stroke-opacity="0.28" stroke-width="1.4"/>
   <g transform="translate(126 66)">${motifPaths(motif, color)}</g>
-  <path d="M40 178h240" stroke="${PALETTE.brass}" stroke-opacity="0.35" stroke-width="1"/>
+  <path d="M40 178h240" stroke="${PALETTE.green}" stroke-opacity="0.35" stroke-width="1"/>
 </svg>
 `;
 }
@@ -95,7 +95,7 @@ const HERO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" widt
   <circle cx="648" cy="104" r="46" fill="#e9c98a" fill-opacity="0.55"/>
 
   <!-- distant institutional blocks -->
-  <g fill="#14213d" fill-opacity="0.09">
+  <g fill="#1d2421" fill-opacity="0.09">
     <rect x="38" y="176" width="118" height="164" rx="3"/>
     <rect x="166" y="150" width="86" height="190" rx="3"/>
     <rect x="596" y="162" width="96" height="178" rx="3"/>
@@ -104,33 +104,33 @@ const HERO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" widt
 
   <!-- Berlaymont-style cross building -->
   <g transform="translate(268 92)">
-    <path d="M0 210V64h64V36h120v28h64v146z" fill="#14213d" fill-opacity="0.14" stroke="#14213d" stroke-opacity="0.32" stroke-width="1.6"/>
+    <path d="M0 210V64h64V36h120v28h64v146z" fill="#1d2421" fill-opacity="0.14" stroke="#1d2421" stroke-opacity="0.32" stroke-width="1.6"/>
     <path d="M64 64h120v146H64z" fill="url(#glass)"/>
-    <g stroke="#14213d" stroke-opacity="0.22" stroke-width="1">
+    <g stroke="#1d2421" stroke-opacity="0.22" stroke-width="1">
       ${Array.from({ length: 8 }, (_, i) => `<path d="M${72 + i * 15} 64v146"/>`).join('')}
       ${Array.from({ length: 9 }, (_, i) => `<path d="M64 ${78 + i * 15}h120"/>`).join('')}
     </g>
-    <path d="M128 36v28" stroke="#b8893f" stroke-width="2.4"/>
+    <path d="M128 36v28" stroke="#5da53e" stroke-width="2.4"/>
   </g>
 
   <!-- parliament hemicycle roofline -->
   <g transform="translate(470 210)">
-    <path d="M0 92h150" stroke="#14213d" stroke-opacity="0.35" stroke-width="1.8"/>
-    <path d="M10 92a65 65 0 0 1 130 0" fill="none" stroke="#14213d" stroke-opacity="0.3" stroke-width="2"/>
-    ${Array.from({ length: 7 }, (_, i) => `<path d="M${26 + i * 17} 92V${52 - i * 1.2}" stroke="#14213d" stroke-opacity="0.18" stroke-width="1.2"/>`).join('')}
+    <path d="M0 92h150" stroke="#1d2421" stroke-opacity="0.35" stroke-width="1.8"/>
+    <path d="M10 92a65 65 0 0 1 130 0" fill="none" stroke="#1d2421" stroke-opacity="0.3" stroke-width="2"/>
+    ${Array.from({ length: 7 }, (_, i) => `<path d="M${26 + i * 17} 92V${52 - i * 1.2}" stroke="#1d2421" stroke-opacity="0.18" stroke-width="1.2"/>`).join('')}
   </g>
 
   <!-- terrace awnings and café tables -->
-  <g stroke="#14213d" stroke-opacity="0.3" stroke-width="1.4" fill="none">
+  <g stroke="#1d2421" stroke-opacity="0.3" stroke-width="1.4" fill="none">
     <path d="M60 340h180"/>
     ${Array.from({ length: 6 }, (_, i) => `<path d="M${72 + i * 30} 318v22"/>`).join('')}
-    <path d="M60 318h180l-10-16H70z" fill="#b8893f" fill-opacity="0.22"/>
+    <path d="M60 318h180l-10-16H70z" fill="#5da53e" fill-opacity="0.22"/>
     <circle cx="110" cy="364" r="9"/><path d="M110 373v14"/>
     <circle cx="176" cy="364" r="9"/><path d="M176 373v14"/>
   </g>
 
   <!-- square with the statue plinth -->
-  <g stroke="#14213d" stroke-opacity="0.28" stroke-width="1.6" fill="none">
+  <g stroke="#1d2421" stroke-opacity="0.28" stroke-width="1.6" fill="none">
     <path d="M0 390h800"/>
     <rect x="392" y="330" width="20" height="60"/>
     <rect x="382" y="322" width="40" height="10" rx="2"/>
@@ -138,52 +138,24 @@ const HERO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" widt
   </g>
 
   <!-- trees -->
-  <g fill="#2f6f6a" fill-opacity="0.22" stroke="#2f6f6a" stroke-opacity="0.35" stroke-width="1.4">
+  <g fill="#457c2c" fill-opacity="0.22" stroke="#457c2c" stroke-opacity="0.35" stroke-width="1.4">
     <circle cx="700" cy="352" r="26"/><path d="M700 378v18" stroke-width="2"/>
     <circle cx="748" cy="362" r="18"/><path d="M748 380v16" stroke-width="2"/>
   </g>
 
-  <rect y="392" width="800" height="108" fill="#14213d" fill-opacity="0.06"/>
-  <g stroke="#b8893f" stroke-opacity="0.5" stroke-width="1.2">
+  <rect y="392" width="800" height="108" fill="#1d2421" fill-opacity="0.06"/>
+  <g stroke="#5da53e" stroke-opacity="0.5" stroke-width="1.2">
     <path d="M0 430h800M0 462h800"/>
   </g>
 </svg>
 `;
 
-const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#14213d"/>
-  <circle cx="32" cy="32" r="18" fill="none" stroke="#e6d3ae" stroke-width="1.6" stroke-opacity="0.5"/>
-  ${Array.from({ length: 12 }, (_, i) => {
-    const angle = (i * Math.PI) / 6;
-    return `<circle cx="${(32 + Math.cos(angle) * 18).toFixed(2)}" cy="${(32 + Math.sin(angle) * 18).toFixed(2)}" r="2.1" fill="#b8893f"/>`;
-  }).join('\n  ')}
-  <circle cx="32" cy="32" r="4" fill="#f6f1e6"/>
-</svg>
-`;
-
-function maskableIcon(size) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="${size}" height="${size}">
-  <rect width="512" height="512" fill="#14213d"/>
-  <circle cx="256" cy="256" r="150" fill="none" stroke="#e6d3ae" stroke-width="12" stroke-opacity="0.45"/>
-  ${Array.from({ length: 12 }, (_, i) => {
-    const angle = (i * Math.PI) / 6;
-    return `<circle cx="${(256 + Math.cos(angle) * 150).toFixed(1)}" cy="${(256 + Math.sin(angle) * 150).toFixed(1)}" r="16" fill="#b8893f"/>`;
-  }).join('\n  ')}
-  <circle cx="256" cy="256" r="34" fill="#f6f1e6"/>
-</svg>
-`;
-}
-
 await mkdir(join(IMAGES, 'placeholders'), { recursive: true });
-await mkdir(join(IMAGES, 'icons'), { recursive: true });
 
 await writeFile(join(IMAGES, 'hero.svg'), HERO, 'utf8');
-await writeFile(join(IMAGES, 'favicon.svg'), FAVICON, 'utf8');
-await writeFile(join(IMAGES, 'icons/icon-192.svg'), maskableIcon(192), 'utf8');
-await writeFile(join(IMAGES, 'icons/icon-512.svg'), maskableIcon(512), 'utf8');
 
 for (const category of CATEGORIES) {
   await writeFile(join(IMAGES, 'placeholders', `${category.slug}.svg`), placeholder(category), 'utf8');
 }
 
-console.log(`Wrote ${CATEGORIES.length + 3} images to ${IMAGES}`);
+console.log(`Wrote ${CATEGORIES.length + 1} images to ${IMAGES}`);

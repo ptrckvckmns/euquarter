@@ -78,7 +78,7 @@ export default function Share() {
         <div>
           {state === 'sent' ? (
             <div className="card p-8 text-center">
-              <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-teal/10 text-teal">
+              <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-green/10 text-green">
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="m5 13 4 4L19 7" />
                 </svg>
@@ -104,7 +104,7 @@ export default function Share() {
                     <label
                       key={option.value}
                       className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
-                        kind === option.value ? 'border-brass bg-brass/5' : 'border-line hover:border-brass/60'
+                        kind === option.value ? 'border-green bg-green/5' : 'border-line hover:border-green/60'
                       }`}
                     >
                       <input
@@ -210,7 +210,7 @@ export default function Share() {
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               Write to us directly and we will pick it up from there.
             </p>
-            <a href="mailto:hello@euquarter.example" className="mt-3 block text-sm font-medium text-brass hover:underline">
+            <a href="mailto:hello@euquarter.example" className="mt-3 block text-sm font-medium text-green hover:underline">
               hello@euquarter.example
             </a>
           </div>
@@ -240,7 +240,7 @@ function Newsletter() {
   };
 
   if (state === 'done') {
-    return <p className="mt-4 rounded-lg bg-teal/10 p-3 text-sm text-teal">You are on the list. Welcome to the quarter.</p>;
+    return <p className="mt-4 rounded-lg bg-green/10 p-3 text-sm text-green">You are on the list. Welcome to the quarter.</p>;
   }
 
   return (

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f6f1e6"/>
-      <stop offset="1" stop-color="#eee6d6"/>
+      <stop offset="0" stop-color="#f5f5f0"/>
+      <stop offset="1" stop-color="#e6e6dc"/>
     </linearGradient>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M20 0H0v20" fill="none" stroke="#14213d" stroke-opacity="0.05" stroke-width="1"/>
+      <path d="M20 0H0v20" fill="none" stroke="#1d2421" stroke-opacity="0.05" stroke-width="1"/>
     </pattern>
   </defs>
   <rect width="320" height="200" fill="url(#bg)"/>
@@ -13,5 +13,5 @@
   <circle cx="160" cy="100" r="52" fill="#fff" fill-opacity="0.55"/>
   <circle cx="160" cy="100" r="52" fill="none" stroke="#b45309" stroke-opacity="0.28" stroke-width="1.4"/>
   <g transform="translate(126 66)"><g stroke="#b45309" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 26h26v12a13 13 0 0 1-13 13h0a13 13 0 0 1-13-13z"/><path d="M44 29h5a6 6 0 0 1 0 12h-5"/><path d="M24 18c0-3 3-3 3-6M32 18c0-3 3-3 3-6"/></g></g>
-  <path d="M40 178h240" stroke="#b8893f" stroke-opacity="0.35" stroke-width="1"/>
+  <path d="M40 178h240" stroke="#5da53e" stroke-opacity="0.35" stroke-width="1"/>
 </svg>

@@ -22,14 +22,14 @@ export function ListingCard({ listing }: { listing: Listing }) {
             onError={(event) => { event.currentTarget.src = FALLBACK; }}
           />
           {listing.featured === 1 && (
-            <span className="absolute left-3 top-3 rounded-full bg-ink/85 px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-paper backdrop-blur">
+            <span className="absolute left-3 top-3 rounded-full bg-dark/85 px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-paper backdrop-blur">
               Neighbour&rsquo;s pick
             </span>
           )}
         </div>
 
         <div className="flex flex-1 flex-col p-5">
-          <div className="flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-brass">
+          <div className="flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-green">
             {category && <CategoryIcon name={category.icon} className="h-3.5 w-3.5" />}
             <span>{category?.name ?? listing.category_slug}</span>
           </div>
@@ -73,7 +73,7 @@ export function EventRow({ event, dark = false }: { event: EventItem; dark?: boo
             dark ? 'border-white/15 bg-white/5' : 'border-line bg-paper'
           }`}
         >
-          <span className={`text-[0.6rem] font-semibold tracking-[0.1em] ${dark ? 'text-brass-soft' : 'text-brass'}`}>
+          <span className={`text-[0.6rem] font-semibold tracking-[0.1em] ${dark ? 'text-green-light' : 'text-green'}`}>
             {month}
           </span>
           <span className={`font-display text-xl leading-none ${dark ? 'text-paper' : 'text-ink'}`}>{day}</span>
@@ -87,7 +87,7 @@ export function EventRow({ event, dark = false }: { event: EventItem; dark?: boo
             {[time, event.venue_name, event.municipality].filter(Boolean).join(' · ')}
           </p>
           {event.recurrence && (
-            <p className={`mt-1 text-xs ${dark ? 'text-brass-soft/80' : 'text-brass'}`}>{event.recurrence}</p>
+            <p className={`mt-1 text-xs ${dark ? 'text-green-light/80' : 'text-green'}`}>{event.recurrence}</p>
           )}
         </div>
 

@@ -1,17 +1,56 @@
 @import 'tailwindcss';
 
+/*
+ * EUQuarter — "Ring & Punt"
+ *
+ * The site follows the brand sheet in public/images/logo:
+ *   ink     #1D2421   wordmark, ring on light
+ *   groen   #5DA53E   dot, centre, accent      (2.8:1 on paper — accent only)
+ *   groen-l #6FBF4D   dot on dark              (8.1:1 on dark)
+ *   donker  #12160F   background, app icon
+ *   papier  #F5F5F0   background
+ *
+ * The brand green is too light to carry running text, so a deeper cut of the
+ * same hue (#457C2C, 4.6:1 on paper) is used wherever green has to be read.
+ * Everything else stays ink on paper — one accent, no second colour.
+ */
 @theme {
-  --color-paper: #fbf9f5;
-  --color-paper-dim: #f3efe7;
-  --color-ink: #14213d;
-  --color-ink-soft: #3d4a66;
-  --color-brass: #b8893f;
-  --color-brass-soft: #e6d3ae;
-  --color-teal: #2f6f6a;
-  --color-line: #e3ddd0;
+  --color-paper: #f5f5f0;
+  --color-paper-dim: #ebebe3;
+  --color-ink: #1d2421;
+  --color-ink-soft: #56615b;
+  --color-green: #457c2c;
+  --color-green-bright: #5da53e;
+  --color-green-light: #6fbf4d;
+  --color-dark: #12160f;
+  --color-line: #deded5;
 
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Sora', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-sans: 'Sora', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/sora-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/sora-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/sora-700.woff2') format('woff2');
 }
 
 @layer base {
@@ -32,16 +71,17 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    letter-spacing: -0.022em;
   }
 
   ::selection {
-    background: var(--color-brass-soft);
-    color: var(--color-ink);
+    background: var(--color-green-light);
+    color: var(--color-dark);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brass);
+    outline: 2px solid var(--color-green);
     outline-offset: 2px;
   }
 }
@@ -63,21 +103,21 @@
   .kicker {
     font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-brass);
+    color: var(--color-green);
   }
 
   .card {
     background: #fff;
     border: 1px solid var(--color-line);
-    border-radius: 0.875rem;
+    border-radius: 0.75rem;
     transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
   }
 
   .card:hover {
-    border-color: var(--color-brass-soft);
-    box-shadow: 0 10px 24px -18px rgb(20 33 61 / 0.45);
+    border-color: var(--color-green-bright);
+    box-shadow: 0 12px 26px -20px rgb(18 22 15 / 0.55);
   }
 
   .btn {
@@ -100,7 +140,7 @@
   }
 
   .btn-primary:hover {
-    background: #1d2f53;
+    background: var(--color-green);
   }
 
   .btn-ghost {
@@ -110,7 +150,7 @@
   }
 
   .btn-ghost:hover {
-    border-color: var(--color-brass);
+    border-color: var(--color-green);
   }
 
   .field {
@@ -124,9 +164,9 @@
   }
 
   .field:focus {
-    border-color: var(--color-brass);
+    border-color: var(--color-green);
     outline: none;
-    box-shadow: 0 0 0 3px rgb(184 137 63 / 0.15);
+    box-shadow: 0 0 0 3px rgb(69 124 44 / 0.16);
   }
 
   .label {
@@ -143,5 +183,24 @@
     margin-bottom: 1rem;
     line-height: 1.75;
     color: var(--color-ink-soft);
+  }
+
+  /* The mark itself: ring with the dot at 45 degrees, in CSS. */
+  .ring-mark {
+    position: relative;
+    display: block;
+    border-radius: 999px;
+    border: 0.22em solid var(--color-ink);
+  }
+
+  .ring-mark::after {
+    content: '';
+    position: absolute;
+    right: -0.34em;
+    bottom: -0.34em;
+    width: 0.42em;
+    height: 0.42em;
+    border-radius: 999px;
+    background: var(--color-green-bright);
   }
 }
