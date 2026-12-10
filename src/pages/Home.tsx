@@ -4,6 +4,7 @@ import { api, type EventItem, type Listing } from '@/lib/api';
 import { useMeta } from '@/lib/meta';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { ListingCard, EventRow } from '@/components/Cards';
+import { HomeSlider } from '@/components/HomeSlider';
 
 export default function Home() {
   const { settings, categories, neighborhoods, loading, error } = useMeta();
@@ -111,6 +112,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ---------------------------- photo slider --------------------------- */}
+      <HomeSlider />
 
       {/* ---------------------------- intro copy ---------------------------- */}
       <section className="wrap py-16 md:py-20">
