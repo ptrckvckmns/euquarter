@@ -103,7 +103,7 @@ export default function Directory() {
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft">
             {activeCategory?.description ??
               activeHood?.description ??
-              'Bars, restaurants, activities, wellbeing, real estate, finance, shops and community initiatives around Place du Luxembourg, Schuman and Jourdan — extended to the city centre, Saint-Josse, Ixelles and Etterbeek.'}
+              'Activities, wellbeing, real estate, finance, shops and markets and community initiatives around Place du Luxembourg, Schuman and Jourdan — and, last on the list, the bars, pubs and restaurants. Extended to the city centre, Saint-Josse, Ixelles and Etterbeek.'}
           </p>
         </div>
       </section>

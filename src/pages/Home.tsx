@@ -133,8 +133,9 @@ export default function Home() {
           <div className="prose-guide max-w-2xl">
             <p>{loading ? 'Loading the latest from the neighbourhood…' : error ? 'The directory is temporarily unavailable.' : settings.intro_body}</p>
             <p className="text-sm text-ink-soft/80">
-              Best activities, finance &amp; insurance tips, real estate, wellbeing, bars, pubs and restaurants —
-              plus everything organised in the quarter, from garage sales to ballet classes, volleyball teams and
+              Best activities, wellbeing, real estate, finance &amp; insurance, shops and markets, family and
+              culture, community initiatives — and, last on the list, the bars, pubs and restaurants. Plus
+              everything organised in the quarter, from garage sales to ballet classes, volleyball teams and
               rugby games. Whether you already live here, arrived last month, or are still planning the move.
             </p>
           </div>
