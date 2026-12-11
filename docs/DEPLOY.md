@@ -69,7 +69,43 @@ Two options, both supported:
   ```
   The admin API then accepts `PUT /api/admin/images/:key` and serves them from `/images/:key`.
 
-## 6. GitHub Actions
+## 6. Email (form notifications)
+
+The public forms write to D1 first and then send a notification mail. The row is
+the record; the mail is only the alert, so a mail failure never loses a
+submission — it logs `[mail] send failed` and returns 201 anyway.
+
+One-time setup per domain:
+
+1. **Enable Email Routing** for the zone (`euquarter.eu`). This *replaces* the
+   zone's MX records with Cloudflare's, so a domain with a live mailbox
+   elsewhere needs those records migrated first — check `dig MX` before you
+   start. The SPF record also has to drop the old provider and pick up
+   `include:_spf.mx.cloudflare.net`, or Email Routing reports
+   `misconfigured`.
+2. **Verify the destination address** in the dashboard (Compute → Email Service
+   → Email Routing → Destination addresses). The free plan can *only* send to
+   verified addresses.
+3. **Bind the sender** in `wrangler.jsonc`:
+   ```jsonc
+   "send_email": [{ "name": "EMAIL", "destination_address": "you@example.com" }]
+   ```
+   `destination_address` pins the recipient, so the Worker cannot be used to
+   mail arbitrary addresses.
+
+Verify a send end to end:
+
+```bash
+npx wrangler tail --format=pretty      # in one terminal
+curl -s -X POST https://euquarter.eu/api/submissions \
+  -H 'Content-Type: application/json' \
+  -d '{"kind":"contact","message":"test","source":"diagnostic"}'
+```
+
+Expect `(log) [mail] sent [EU Quarter] …`. Then clean up:
+`DELETE FROM submissions WHERE source='diagnostic';`
+
+## 7. GitHub Actions
 
 `.github/workflows/deploy.yml` deploys on every push to `main`. Add two repository secrets:
 

@@ -5,6 +5,8 @@ export interface Env {
   IMAGES?: R2Bucket;
 
   ADMIN_TOKEN?: string;
+  /** Outgoing mail. Absent in local dev, so every send must be optional-safe. */
+  EMAIL?: SendEmail;
   SITE_NAME?: string;
   SITE_URL?: string;
   ALLOWED_ORIGINS?: string;

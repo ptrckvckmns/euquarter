@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import type { App } from '../env';
 import { badRequest, intParam, json, notFound, safeEmail, str } from '../lib/http';
+import { buildSubmissionMail, buildSubscriberMail, sendNotification } from '../lib/mail';
 
 export const eventRoutes = new Hono<App>();
 
@@ -78,6 +79,31 @@ formRoutes.post('/submissions', async (c) => {
     message, payload, str(body.source, 60),
   ).run();
 
+  // Notify by mail, but never let a mail failure fail the submission: the row
+  // above is the record, this is only the alert. Not awaited so the visitor is
+  // not kept waiting on Cloudflare's mail queue, and so a throwing binding can
+  // never turn a saved suggestion into a 500 in the browser.
+  c.executionCtx.waitUntil(
+    sendNotification(
+      c.env.EMAIL,
+      {
+        ...buildSubmissionMail({
+          kind,
+          name,
+          email,
+          phone: str(body.phone, 40),
+          subject: str(body.subject, 200),
+          message,
+          payload,
+        }),
+        // "Reply" in the inbox should reach the person who wrote in.
+        replyTo: email,
+      },
+    ).then((result) => {
+      if (!result.sent) console.error('[mail] submission notification not sent:', result.reason);
+    }),
+  );
+
   return json(c, { ok: true, id: result.meta.last_row_id, status: 'new' }, 201);
 });
 
@@ -98,6 +124,20 @@ formRoutes.post('/subscribe', async (c) => {
   ).bind(
     email, str(body.name, 120), str(body.municipality, 100), str(body.interests, 500), str(body.source, 60) ?? 'website',
   ).run();
+
+  c.executionCtx.waitUntil(
+    sendNotification(
+      c.env.EMAIL,
+      buildSubscriberMail({
+        email,
+        name: str(body.name, 120),
+        municipality: str(body.municipality, 100),
+        interests: str(body.interests, 500),
+      }),
+    ).then((result) => {
+      if (!result.sent) console.error('[mail] subscriber notification not sent:', result.reason);
+    }),
+  );
 
   return json(c, { ok: true });
 });

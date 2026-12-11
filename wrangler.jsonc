@@ -20,6 +20,17 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Outgoing form notifications.
+  //
+  // destination_address pins the binding to one recipient, so the Worker can
+  // never be abused to send mail to arbitrary addresses. Cloudflare's free plan
+  // only permits verified destination addresses anyway.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "patrick@live-communication.info"
+    }
+  ],
   // ALLOWED_ORIGINS: comma-separated browser origins allowed to call the API
   // cross-origin (the native app shell). Narrow this once real domains are known.
   "vars": {
