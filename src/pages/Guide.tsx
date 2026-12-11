@@ -107,6 +107,23 @@ export default function Guide() {
           </div>
         </aside>
       </div>
+
+      <div className="wrap pb-16 md:pb-20">
+        <figure className="overflow-hidden rounded-xl border border-line bg-white">
+          <img
+            src="/images/decorative/la-monnaie.jpg"
+            alt="The colonnade of La Monnaie / De Munt opera house in Brussels, wrapped in orange banners reading We are open, We are wild and We are opera."
+            width={1600}
+            height={640}
+            loading="lazy"
+            className="aspect-[5/2] w-full object-cover"
+          />
+          <figcaption className="border-t border-line px-4 py-3 text-xs leading-relaxed text-ink-soft">
+            La Monnaie / De Munt, the opera house on Place de la Monnaie — the sort of address this guide
+            follows you to once it leaves the quarter itself.
+          </figcaption>
+        </figure>
+      </div>
     </>
   );
 }

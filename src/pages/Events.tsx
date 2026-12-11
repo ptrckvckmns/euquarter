@@ -45,17 +45,32 @@ export default function Events() {
   return (
     <>
       <section className="border-b border-line bg-dark py-14 text-paper md:py-20">
-        <div className="wrap">
-          <p className="kicker text-green-light">What&rsquo;s on</p>
-          <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">The quarter&rsquo;s calendar</h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-paper/70">
-            Club nights, language exchanges, garage sales, ballet classes, volleyball, rugby screenings and
-            everything else organised in the quarter. Whether you have lived here for years or are still
-            planning the move, all of it happens within walking distance of the squares.
-          </p>
-          <Link to="/share" className="btn btn-ghost mt-8 border-white/25 bg-transparent text-paper hover:border-green-light">
-            Add an event
-          </Link>
+        <div className="wrap grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <p className="kicker text-green-light">What&rsquo;s on</p>
+            <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">The quarter&rsquo;s calendar</h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-paper/70">
+              Club nights, language exchanges, garage sales, ballet classes, volleyball, rugby screenings and
+              everything else organised in the quarter. Whether you have lived here for years or are still
+              planning the move, all of it happens within walking distance of the squares.
+            </p>
+            <Link to="/share" className="btn btn-ghost mt-8 border-white/25 bg-transparent text-paper hover:border-green-light">
+              Add an event
+            </Link>
+          </div>
+
+          <figure className="overflow-hidden rounded-xl border border-white/15">
+            <img
+              src="/images/decorative/jubelpark-arch.jpg"
+              alt="The triumphal arch of the Parc du Cinquantenaire seen from below, with the bronze quadriga on top and a large tree on the left."
+              width={800}
+              height={1000}
+              className="aspect-[4/5] w-full object-cover"
+            />
+            <figcaption className="bg-white/[0.06] px-4 py-3 text-xs leading-relaxed text-paper/60">
+              The Cinquantenaire arch at the top of the quarter — where a lot of the summer calendar happens.
+            </figcaption>
+          </figure>
         </div>
       </section>
 

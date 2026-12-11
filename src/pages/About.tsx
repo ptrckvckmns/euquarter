@@ -46,6 +46,20 @@ export default function About() {
         </div>
 
         <aside className="space-y-6">
+          <figure className="overflow-hidden rounded-xl border border-line bg-white">
+            <img
+              src="/images/decorative/rue-franklin-sunset.jpg"
+              alt="Rue Franklin at sunset, looking down the street towards the city, with the Spicy Grill and Restaurant neon signs lit on the right."
+              width={800}
+              height={1000}
+              loading="lazy"
+              className="aspect-[4/5] w-full object-cover"
+            />
+            <figcaption className="px-4 py-3 text-xs leading-relaxed text-ink-soft">
+              Rue Franklin, a few minutes uphill from Schuman, at the end of a summer day.
+            </figcaption>
+          </figure>
+
           <div className="card p-6">
             <p className="kicker">Contribute</p>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">
