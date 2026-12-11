@@ -54,8 +54,21 @@ export function Layout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setOpen(false);
+
+    // A hash link (/about#partners) must land on its target, not the top of the
+    // page. The element only exists after the route has rendered, so the jump
+    // happens on the next frame. Everything else keeps the scroll-to-top.
+    if (location.hash) {
+      const frame = requestAnimationFrame(() => {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior });
+        else window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -157,6 +170,11 @@ export function Layout({ children }: { children: ReactNode }) {
               <li>
                 <Link to="/share" className="hover:text-ink">
                   Share a project
+                </Link>
+              </li>
+              <li>
+                <Link to="/advertise" className="hover:text-ink">
+                  Partner with us
                 </Link>
               </li>
               <li>
