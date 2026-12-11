@@ -6,6 +6,7 @@
 export type Status = 'published' | 'draft' | 'archived';
 export type SubmissionStatus = 'new' | 'in_review' | 'accepted' | 'rejected' | 'spam';
 export type SubmissionKind = 'listing' | 'event' | 'contact' | 'correction';
+export type PartnerTier = 'featured' | 'founding' | 'exclusive';
 
 export interface Category {
   slug: string;
@@ -52,6 +53,13 @@ export interface Listing {
   image_url: string | null;
   status: Status;
   featured: number;
+  /**
+   * Paid placement tier. null = pure editorial listing (the default, and the
+   * only thing most listings will ever be). A paid tier never changes the
+   * editorial sort order — see the two-track rule on /about#partners.
+   */
+  partner_tier?: PartnerTier | null;
+  partner_since?: string | null;
   is_sample?: number;
   verified_at: string | null;
   created_at?: string;

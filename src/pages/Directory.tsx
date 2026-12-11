@@ -82,6 +82,13 @@ export default function Directory() {
   const activeCategory = useMemo(() => categories.find((c) => c.slug === category), [categories, category]);
   const activeHood = useMemo(() => neighborhoods.find((n) => n.slug === neighborhood), [neighborhoods, neighborhood]);
 
+  /*
+   * Two-track rule (see /about#partners): paid placements are rendered in their
+   * own block above the grid, never mixed into the editorial list.
+   */
+  const partners = useMemo(() => listings.filter((listing) => Boolean(listing.partner_tier)), [listings]);
+  const editorial = useMemo(() => listings.filter((listing) => !listing.partner_tier), [listings]);
+
   const update = (key: string, value: string) => {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value);
@@ -205,7 +212,29 @@ export default function Directory() {
               </div>
             )}
 
-            {!loading && !error && listings.length === 0 && (
+            {!loading && !error && listings.length > 0 && partners.length > 0 && (
+              <section aria-labelledby="partners-heading" className="mt-6">
+                <div className="rounded-xl border border-green-bright/40 bg-green-bright/[0.05] p-5 sm:p-6">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p id="partners-heading" className="kicker">Partners</p>
+                    <a href="/about#partners" className="text-xs font-semibold text-green hover:underline">
+                      How this works
+                    </a>
+                  </div>
+                  <p className="mt-2 max-w-xl text-xs leading-relaxed text-ink-soft">
+                    Paid placements. They sit outside the editorial list on purpose, and paying never changes how
+                    a place is described.
+                  </p>
+                  <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                    {partners.map((listing) => (
+                      <ListingCard key={listing.slug} listing={listing} />
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            )}
+
+            {!loading && !error && editorial.length === 0 && partners.length === 0 && (
               <div className="mt-8 rounded-xl border border-dashed border-line bg-white/60 p-10 text-center">
                 <p className="font-display text-xl text-ink">Nothing here yet</p>
                 <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-soft">
@@ -216,7 +245,7 @@ export default function Directory() {
               </div>
             )}
 
-            {loading && listings.length === 0 ? (
+            {loading && editorial.length === 0 ? (
               <ul className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, index) => (
                   <li key={index} className="card animate-pulse overflow-hidden">
@@ -231,7 +260,7 @@ export default function Directory() {
               </ul>
             ) : (
               <ul className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                {listings.map((listing, index) => (
+                {editorial.map((listing, index) => (
                   <Fragment key={listing.slug}>
                     <ListingCard listing={listing} />
                     {/* Drop the invitation into the grid every six cards, so it sits
@@ -239,7 +268,7 @@ export default function Directory() {
                     {(index + 1) % 6 === 0 && <SuggestCard />}
                   </Fragment>
                 ))}
-                {listings.length > 0 && listings.length < 6 && <SuggestCard />}
+                {editorial.length > 0 && editorial.length < 6 && <SuggestCard />}
               </ul>
             )}
           </section>

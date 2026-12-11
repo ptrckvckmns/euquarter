@@ -3,6 +3,7 @@ import { useMeta } from '@/lib/meta';
 
 export default function About() {
   const { settings } = useMeta();
+  const contactEmail = settings.contact_email ?? 'info@live-communication.info';
 
   return (
     <>
@@ -40,8 +41,66 @@ export default function About() {
 
           <h2 className="mt-10 font-display text-2xl text-ink">How places get listed</h2>
           <p>
-            Every suggestion comes from a neighbour and is checked by hand before it is published. Nobody pays
-            to be featured. If something changes — a bar closes, a class moves — tell us and we will update it.
+            Every suggestion comes from a neighbour and is checked by hand before it is published. If something
+            changes — a bar closes, a class moves — tell us and we will update it.
+          </p>
+
+          {/* ---------------------------------------------------------------- */}
+          {/* The two-track rule. Everything below this line is load-bearing:   */}
+          {/* it is the promise the /advertise page sells against. If the       */}
+          {/* wording changes, change it in both places.                       */}
+          {/* ---------------------------------------------------------------- */}
+          <h2 id="partners" className="mt-10 scroll-mt-24 font-display text-2xl text-ink">
+            Two kinds of space
+          </h2>
+
+          <p className="mt-6 border-l-2 border-green pl-5 font-display text-xl leading-snug text-ink">
+            We keep them apart.
+          </p>
+
+          <p>
+            Everything in the <strong>directory</strong> is editorial. No business can pay to be in the list, to
+            move up it, or to keep a competitor out of it. A listing costs nothing, and being missed costs you
+            nothing either — if we have overlooked you, write to us and we will look.
+          </p>
+
+          <p>
+            <strong>Partners</strong> are the other thing. A small number of local businesses pay to be more
+            visible: a labelled block at the top of their category, a badge on their own page, a line in the
+            newsletter. That money pays for the checking, the writing and the calendar. It does not buy a good
+            word, a ranking, or a place in the list.
+          </p>
+
+          <p>
+            You will always know which is which. Anything paid carries the word <strong>Partner</strong> and sits
+            outside the editorial order. Anything editorial stays in the order we would defend in person.
+          </p>
+
+          <h2 className="mt-10 font-display text-2xl text-ink">Who pays for this</h2>
+          <p>
+            Nobody, so far. We started in <strong>2019</strong> and have not taken a cent: the checking, the
+            writing and the hosting come out of our own time and our own pocket. From{' '}
+            <strong>January 2027</strong> we are opening a handful of partner places per category — a small
+            number on purpose, because a category full of badges is a category nobody trusts. Reading the guide,
+            and being listed in it, stays free.
+          </p>
+          <p>
+            If you run a business in the quarter and want to know what a partner place costs,{' '}
+            <Link to="/advertise" className="font-medium text-green hover:underline">
+              the details are here
+            </Link>
+            . There are six, and we will say so when they are gone.
+          </p>
+
+          <h2 className="mt-10 font-display text-2xl text-ink">If we get it wrong</h2>
+          <p>
+            We will, occasionally. A place closes, a class moves, a phone number changes and the person
+            answering it is having a bad week. If you see something wrong — a listing that has shut, a category
+            that is empty, a suggestion that does not belong — tell us and we will correct it or take it down.
+          </p>
+          <p>
+            We do that whether or not the business in question pays us anything, and we will tell you what we
+            changed.
           </p>
         </div>
 
@@ -69,15 +128,25 @@ export default function About() {
           </div>
 
           <div className="card p-6">
+            <p className="kicker">Partner with us</p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              A handful of labelled places per category, sold once. No rankings, no reviews, no promises about
+              traffic we do not have.
+            </p>
+            <Link to="/advertise" className="btn btn-ghost mt-5 w-full">See the options</Link>
+          </div>
+
+          <div className="card p-6">
             <p className="kicker">Get in touch</p>
             <a
-              href={`mailto:${settings.contact_email ?? 'info@live-communication.info'}`}
+              href={`mailto:${contactEmail}`}
               className="mt-3 block break-words text-sm font-medium text-ink hover:text-green"
             >
-              {settings.contact_email ?? 'info@live-communication.info'}
+              {contactEmail}
             </a>
             <p className="mt-3 text-xs leading-relaxed text-ink-soft/80">
-              For corrections, partnerships, or if you would like to help keep the directory accurate.
+              Four things arrive here: a place we should add, a thing we got wrong, a category that is empty,
+              and a question about a partner place. We answer within two working days.
             </p>
           </div>
 

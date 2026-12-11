@@ -35,6 +35,7 @@ const staticPages = [
   { path: '/events', priority: '0.8', changefreq: 'daily' },
   { path: '/guide', priority: '0.9', changefreq: 'monthly' },
   { path: '/about', priority: '0.5', changefreq: 'yearly' },
+  { path: '/advertise', priority: '0.6', changefreq: 'monthly' },
   { path: '/share', priority: '0.6', changefreq: 'monthly' },
 ];
 

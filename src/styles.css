@@ -212,6 +212,18 @@
     color: var(--color-ink-soft);
   }
 
+  /*
+   * Escape hatch for blocks inside .prose-guide that bring their own spacing:
+   * tables, price cards, stat grids. Without this the prose paragraph rules
+   * leak into components that already style their own text, and the inherited
+   * margin pushes flex rows out of alignment.
+   */
+  .not-prose p {
+    margin-bottom: 0;
+    line-height: inherit;
+    color: inherit;
+  }
+
   .prose-guide-p {
     margin-bottom: 1.1rem;
     line-height: 1.75;
