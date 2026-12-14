@@ -70,11 +70,27 @@ export default function Home() {
 
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t-2 border-green-bright/35 pt-6">
               {[
-                { label: 'Places & services', value: Object.values(counts).reduce((a, b) => a + b, 0) },
-                { label: 'Categories', value: categories.length || 9 },
-                { label: 'Neighbourhoods', value: neighborhoods.length || 8 },
+                {
+                  key: 'places',
+                  label: 'Places & services',
+                  value: Object.values(counts).reduce((a, b) => a + b, 0),
+                },
+                { key: 'categories', label: 'Categories', value: categories.length || 9 },
+                {
+                  key: 'neighbourhoods',
+                  // Hyphenated on purpose: the column is narrower than the word,
+                  // and a deliberate break reads better than an accidental wrap.
+                  label: (
+                    <>
+                      Neighbour-
+                      <br />
+                      hoods
+                    </>
+                  ),
+                  value: neighborhoods.length || 8,
+                },
               ].map((stat) => (
-                <div key={stat.label} className="flex h-full flex-col justify-end">
+                <div key={stat.key} className="flex h-full flex-col justify-end text-center">
                   <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink-soft/70">
                     {stat.label}
                   </dt>
