@@ -74,7 +74,7 @@ export default function Home() {
                 { label: 'Categories', value: categories.length || 9 },
                 { label: 'Neighbourhoods', value: neighborhoods.length || 8 },
               ].map((stat) => (
-                <div key={stat.label}>
+                <div key={stat.label} className="flex h-full flex-col justify-end">
                   <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink-soft/70">
                     {stat.label}
                   </dt>
